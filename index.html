@@ -4,56 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BQ Home</title>
-<meta name="claude:search" content="A 10-foot living-room TV launcher in a restrained Apple TV style: frosted-glass widescreen tiles in five rows (media, sports and outdoors, architecture, fabrication, training) under a hero stage that shows a three-line brief for whatever tile is focused. Workout tiles open a full-screen training view with six exercises at once or a single-exercise focus view with a rest timer. Includes reference sheets and a remote-friendly link manager. Dark graphite with soft category-tinted light.">
+<meta name="claude:search" content="A 10-foot living-room TV launcher in a restrained Apple TV style. Five rows of full-bleed artwork tiles (media, sports and outdoors, architecture, fabrication, training) sit under a hero stage that shows a three-line brief for the focused tile. Workout tiles open a training view with six exercises at once or one exercise with a rest timer; a snow-cam wall, reference sheets and a remote-friendly link manager are built in. Dark graphite with category-tinted line-drawing artwork.">
 <style>
 /* VOICE: quiet, factory-shipped TV system UI — few words, big type, dark air.
-   IDEA: frosted glass tiles floating over a dim room light that changes tint with the category.
-   PICTURE: the hero stage — title, three-line brief and one pill button for the focused tile.
-   COLOUR and TYPE: graphite #0B0C0F, white glass, one soft tint per row; Apple system stack, tight tracking.
-   LAYOUT: hero 40vh, category pills, one row in focus with the next peeking; full-screen overlays for training, sheets, links. */
+   IDEA: an architect's drawing set turned into a TV home screen: every tile is a small line drawing lit in its own colour.
+   PICTURE: the hero stage — title, three-line brief, one pill button, and the focused tile's drawing large on the right.
+   COLOUR and TYPE: graphite #0B0C0F, white type, one soft tint per row; system UI stack, tight tracking.
+   LAYOUT: a fixed 1920x1080 stage scaled to fit any screen; hero, category pills, exactly two rows; full-screen overlays. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{--bg:#0B0C0F;--ink:#F5F5F7;--mute:rgba(235,235,245,.62);--dim:rgba(235,235,245,.38);--hair:rgba(255,255,255,.12);--hue:217,140,72;--acc:217,140,72;
-  --glass:rgba(28,30,36,.52);--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#0B0C0F;--ink:#F5F5F7;--sub:#C4C4CC;--mute:#9C9CA6;--hair:rgba(255,255,255,.12);--hue:217,140,72;--acc:217,140,72;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;font-size:max(18px,1vw);letter-spacing:-.005em}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:20px;letter-spacing:-.005em}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .nav:focus{outline:none}
-#wash{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;transition:background .9s ease;
-  background:radial-gradient(75vw 70vh at 78% -8%,rgba(var(--hue),.20),transparent 62%),radial-gradient(60vw 60vh at 8% 108%,rgba(var(--hue),.10),transparent 60%)}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
-  border:1px solid rgba(255,255,255,.07);border-top-color:var(--hair)}
+#app{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);transform-origin:0 0}
+#wash{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;transition:background .9s ease;
+  background:radial-gradient(1400px 760px at 80% -8%,rgba(var(--hue),.20),transparent 62%),radial-gradient(1100px 650px at 6% 108%,rgba(var(--hue),.09),transparent 60%)}
+.glass{background:rgba(28,30,36,.6);border:1px solid rgba(255,255,255,.08);border-top-color:var(--hair)}
 </style>
 </head>
 <body>
+<div id="app">
 <div id="wash"></div>
 
 <style>
-  #stage{position:relative;height:40vh;min-height:340px;padding:0 4.2vw}
-  #corner{position:absolute;z-index:2;top:3.4vh;right:4.2vw;display:flex;align-items:center;gap:.7vw}
-  #status{display:flex;align-items:center;gap:.9em;padding:.5em 1.05em;border-radius:99px;font-size:max(16px,.82vw);font-weight:500;color:var(--mute);white-space:nowrap}
-  #status .dot{width:.5em;height:.5em;border-radius:50%;background:#34C759}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:410px}
+  #hart{position:absolute;right:0;top:0;width:1040px;height:474px;opacity:.9;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 46%);mask-image:linear-gradient(90deg,transparent 0,#000 46%)}
+  #hart svg,#hart img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  #hart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(11,12,15,0),#0B0C0F)}
+  #corner{position:absolute;z-index:2;top:36px;right:84px;display:flex;align-items:center;gap:12px}
+  #status{display:flex;align-items:center;gap:14px;padding:9px 18px;border-radius:99px;font-size:17px;font-weight:500;color:var(--sub);white-space:nowrap;background:rgba(16,17,21,.78)}
+  #status .dot{width:9px;height:9px;border-radius:50%;background:#34C759}
   #clock{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-  #manage{padding:.5em 1.05em;border-radius:99px;font-size:max(16px,.82vw);font-weight:600;cursor:pointer;transition:transform .3s var(--ease),background .2s}
-  #manage:focus,#manage:hover{background:rgba(255,255,255,.92);color:#111;transform:scale(1.05)}
-  #hero{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3.6vh;max-width:62vw}
-  #htag{align-self:flex-start;display:inline-flex;align-items:center;gap:.55em;font-size:max(15px,.8vw);font-weight:600;color:var(--mute);
-    padding:.4em .9em;border-radius:99px}
-  #htag i{width:.5em;height:.5em;border-radius:50%;background:rgb(var(--hue));transition:background .6s}
-  #htitle{font-size:max(46px,3.5vw);line-height:1.04;font-weight:700;letter-spacing:-.02em;margin:1.6vh 0 1.5vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #hbrief{list-style:none;min-height:5.4em}
-  #hbrief li{font-size:max(20px,1.18vw);line-height:1.5;color:rgba(235,235,245,.78);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:1.1em;position:relative}
-  #hbrief li::before{content:"";position:absolute;left:0;top:.68em;width:.32em;height:.32em;border-radius:50%;background:rgba(235,235,245,.45)}
-  #hbtn{align-self:flex-start;margin-top:2vh;display:inline-flex;align-items:center;gap:.6em;font-size:max(18px,1vw);font-weight:600;
-    padding:.6em 1.4em;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
-  #hbtn svg{width:.8em;height:.8em}
+  #manage{padding:9px 18px;border-radius:99px;font-size:17px;font-weight:600;cursor:pointer;background:rgba(16,17,21,.78);transition:transform .3s var(--ease),background .2s}
+  #manage:focus,#manage:hover{background:rgba(255,255,255,.94);color:#111;transform:scale(1.05)}
+  #hero{position:absolute;z-index:1;left:84px;top:0;width:1060px;height:410px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px}
+  #htag{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--sub);padding:7px 16px;border-radius:99px}
+  #htag i{width:9px;height:9px;border-radius:50%;background:rgb(var(--hue));transition:background .6s}
+  #htitle{font-size:58px;line-height:1.05;font-weight:700;letter-spacing:-.022em;margin:14px 0 14px;max-height:122px;overflow:hidden}
+  #htitle.long{font-size:48px}
+  #hbrief{list-style:none;height:102px}
+  #hbrief li{font-size:22px;line-height:34px;height:34px;color:#D2D2DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:24px;position:relative}
+  #hbrief li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:rgba(235,235,245,.5)}
+  #hbtn{align-self:flex-start;margin-top:18px;display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;padding:11px 26px;border-radius:99px;border:0;background:rgba(255,255,255,.94);color:#111;cursor:pointer}
+  #hbtn svg{width:16px;height:16px}
   #hero.swap>*{animation:in .45s var(--ease)}
   @keyframes in{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
-  #hicon{position:absolute;right:4.2vw;bottom:5vh;width:max(120px,8.5vw);height:max(120px,8.5vw);border-radius:26%;display:flex;align-items:center;justify-content:center}
-  #hicon svg{width:48%;height:48%;color:rgb(var(--acc));transition:color .5s}
 </style>
 <section id="stage">
+  <div id="hart"></div>
   <div id="corner">
     <div id="status" class="glass"><span class="dot"></span><span>MSI • 192.168.50.220</span><span id="clock">--:--</span></div>
     <button id="manage" class="glass nav">+ Manage</button>
@@ -64,145 +65,160 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     <ul id="hbrief"></ul>
     <button id="hbtn" tabindex="-1"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="hbtnt">Open</span></button>
   </div>
-  <div id="hicon" class="glass"><svg id="hsvg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></svg></div>
 </section>
 
 <style>
-  #pills{position:relative;z-index:2;display:flex;gap:.5vw;padding:.6vh 4.2vw 1vh;white-space:nowrap;overflow:hidden}
-  .pill{flex:none;font-size:max(17px,.95vw);font-weight:600;padding:.5em 1.1em;border-radius:99px;color:var(--mute);cursor:pointer;border:0;background:none;
-    transition:transform .3s var(--ease),background .2s,color .2s}
+  #pills{position:absolute;z-index:2;left:0;top:410px;width:1920px;height:64px;display:flex;align-items:center;gap:8px;padding:0 76px;white-space:nowrap;overflow:hidden}
+  .pill{flex:none;font-size:19px;font-weight:600;padding:9px 20px;border-radius:99px;color:var(--mute);cursor:pointer;border:0;background:none;transition:transform .3s var(--ease),background .2s,color .2s}
   .pill.on{color:var(--ink);background:rgba(255,255,255,.1)}
-  .pill:focus{color:#111;background:rgba(255,255,255,.92);transform:scale(1.05)}
-  #view{position:relative;height:calc(60vh - 7.5vh);overflow:hidden}
+  .pill:focus{color:#111;background:rgba(255,255,255,.94);transform:scale(1.05)}
+  #view{position:absolute;left:0;top:474px;width:1920px;height:606px;overflow:hidden}
   #rows{position:absolute;left:0;right:0;top:0;transition:transform .55s var(--ease)}
-  .row{padding:1.6vh 0 3.2vh;transition:opacity .4s}
-  .row:not(.cur){opacity:.34}
-  .rt{font-size:max(20px,1.2vw);font-weight:600;letter-spacing:-.015em;margin:0 4.2vw 1vh;color:rgba(235,235,245,.9)}
-  .track{display:flex;gap:max(20px,1.35vw);padding:2vh 4.2vw;transition:transform .5s var(--ease)}
-  .card{position:relative;flex:none;width:max(260px,16.4vw);height:max(146px,9.2vw);border-radius:max(16px,1vw);overflow:hidden;text-decoration:none;color:var(--ink);cursor:pointer;
-    transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s,background .3s;
-    display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,1.05vw)}
-  .card.hero{width:max(400px,25vw)}
-  .card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:0;transition:opacity .45s;
-    background:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 46%)}
-  .card .ic{width:max(30px,1.9vw);height:max(30px,1.9vw);color:rgb(var(--c));opacity:.95}
-  .card .tt{font-size:max(20px,1.22vw);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card .st{font-size:max(16px,.86vw);color:var(--mute);margin-top:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card.empty{background:rgba(28,30,36,.28);border-style:dashed;border-color:rgba(255,255,255,.18)}
-  .card.empty .tt{color:var(--mute)}
-  .card:focus{transform:scale(1.05);border:1.5px solid rgba(255,255,255,.65);background:rgba(44,46,54,.62);z-index:3;
-    box-shadow:0 2.2vh 5vh rgba(0,0,0,.5),0 0 7vh rgba(var(--c),.22)}
+  .row{height:303px;transition:opacity .4s}
+  .row:not(.cur){opacity:.4}
+  .rt{height:46px;line-height:46px;font-size:23px;font-weight:600;letter-spacing:-.015em;margin:0 84px;color:#E4E4EA}
+  .track{display:flex;gap:24px;padding:12px 84px;transition:transform .5s var(--ease)}
+  .card{position:relative;flex:none;width:340px;height:200px;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);cursor:pointer;
+    background:linear-gradient(135deg,rgba(var(--c),.22),rgba(var(--c),.05) 62%),#15171B;
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+  .card.hero{width:520px}
+  .card.word{background:radial-gradient(130% 150% at 100% 0%,rgba(var(--c),.46),rgba(var(--c),.12) 52%,rgba(var(--c),0) 78%),#15171B}
+  .card .art{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .card .scrim{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(11,12,15,0) 34%,rgba(11,12,15,.86) 64%,rgba(11,12,15,.95))}
+  .card.word .scrim{background:linear-gradient(200deg,rgba(11,12,15,0) 30%,rgba(11,12,15,.72) 78%)}
+  .card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:0;transition:opacity .45s;border-radius:20px;
+    background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 44%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.72)}
+  .card .tx{position:absolute;left:20px;right:20px;bottom:16px}
+  .card .tt{font-size:23px;line-height:27px;font-weight:600;letter-spacing:-.02em;max-height:54px;overflow:hidden}
+  .card.word .tt{font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.03em;max-height:80px}
+  .card .st{font-size:17px;line-height:22px;height:22px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden}
+  .card.empty{background:#121317;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+  .card:focus{transform:scale(1.05);z-index:3;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 70px rgba(var(--c),.22)}
   .card:focus::after{opacity:1}
 </style>
 <nav id="pills"></nav>
 <div id="view"><div id="rows"></div></div>
 
 <style>
-  .ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:none}
+  .ov{position:absolute;top:0;right:0;bottom:0;left:0;z-index:20;display:none}
   .ov.open{display:block}
-  .scrim{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,7,9,.6)}
-  .k{font-size:max(15px,.8vw);font-weight:600;color:var(--mute)}
-  .btn{font-size:max(17px,.95vw);font-weight:600;padding:.6em 1.2em;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);
-    transition:transform .3s var(--ease),background .2s,color .2s;white-space:nowrap}
-  .btn:focus{background:rgba(255,255,255,.92);color:#111;transform:scale(1.05)}
+  .scrim2{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,7,9,.66)}
+  .k{font-size:16px;font-weight:600;color:var(--mute)}
+  .btn{font-size:19px;font-weight:600;padding:10px 22px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);transition:transform .3s var(--ease),background .2s,color .2s;white-space:nowrap}
+  .btn:focus{background:rgba(255,255,255,.94);color:#111;transform:scale(1.05)}
   .btn.on{background:rgba(255,255,255,.26)}
+  .full{position:absolute;top:0;right:0;bottom:0;left:0;background:#0C0D10;padding:38px 64px 30px;display:flex;flex-direction:column;animation:fade .35s var(--ease)}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .ohead{display:flex;align-items:flex-end;gap:36px;margin-bottom:22px}
+  .otitle{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:6px}
+  .ometa{font-size:19px;color:var(--sub);margin-top:8px}
+  .oright{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .seg{display:flex;padding:5px;border-radius:99px;gap:4px}
+  .seg .btn{border-color:transparent;background:none}
+  .seg .btn.on{background:rgba(255,255,255,.2)}
+  .seg .btn:focus{background:rgba(255,255,255,.94)}
+  .ofoot{font-size:16px;color:var(--mute);margin-top:16px}
 
-  /* ---------- training session view ---------- */
-  #train .pane{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(12,13,16,.78);-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);
-    padding:3.6vh 3.4vw 3vh;display:flex;flex-direction:column;animation:fade .35s var(--ease)}
-  @keyframes fade{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
-  #thead{display:flex;align-items:flex-end;gap:2vw;margin-bottom:2.2vh}
-  #ttitle{font-size:max(34px,2.3vw);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:.5vh}
-  #tmeta{font-size:max(17px,.95vw);color:var(--mute);margin-top:.6vh}
-  #seg{margin-left:auto;display:flex;padding:.25em;border-radius:99px;gap:.2em}
-  #seg .btn{border-color:transparent;background:none}
-  #seg .btn.on{background:rgba(255,255,255,.2)}
-  #seg .btn:focus{background:rgba(255,255,255,.92)}
+  /* training */
   #tbody{flex:1;min-height:0;position:relative}
-  #tgrid{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:max(16px,1.1vw)}
-  .cell{border-radius:max(16px,1vw);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s;position:relative}
-  .cell:focus{transform:scale(1.025);border:1.5px solid rgba(255,255,255,.65);box-shadow:0 2vh 5vh rgba(0,0,0,.55);z-index:2}
+  #tgrid{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);grid-gap:20px}
+  .cell{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s;position:relative;background:#15171B}
+  .cell:focus{transform:scale(1.025);box-shadow:0 0 0 2px rgba(255,255,255,.72),0 20px 50px rgba(0,0,0,.55);z-index:2}
   .vid{position:relative;flex:1;min-height:0;background:#08090B;overflow:hidden}
-  .vid video,.vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
-  .vid .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;color:var(--dim);font-size:max(15px,.8vw)}
-  .vid .ph svg{width:22%;max-width:110px;color:rgba(255,255,255,.22)}
-  .num{position:absolute;top:.8vw;left:.8vw;z-index:1;font-size:max(15px,.8vw);font-weight:700;padding:.2em .6em;border-radius:99px;background:rgba(0,0,0,.55)}
-  .cap{padding:1.2vh 1vw 1.4vh}
-  .cap .l1{display:flex;align-items:baseline;gap:.7em}
-  .cap .nm{font-size:max(20px,1.18vw);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cap .bd{margin-left:auto;flex:none;font-size:max(17px,.95vw);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cap .cue{font-size:max(16px,.86vw);color:var(--mute);margin-top:.3vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #tfocus{position:absolute;top:0;right:0;bottom:0;left:0;display:none;grid-template-columns:1.3fr 1fr;gap:2.4vw}
-  #train.focus #tfocus{display:grid}#train.focus #tgrid{display:none}
-  #fvid{border-radius:max(18px,1.1vw);overflow:hidden;display:flex}
-  #fside{display:flex;flex-direction:column;padding:1vh 0}
-  #fname{font-size:max(36px,2.6vw);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:.8vh 0 1vh}
-  #fbadge{font-size:max(22px,1.5vw);font-weight:600;color:rgba(235,235,245,.85)}
-  #fcues{list-style:none;margin:2.4vh 0}
-  #fcues li{font-size:max(20px,1.15vw);line-height:1.4;color:rgba(235,235,245,.82);padding:.9vh 0 .9vh 1.2em;position:relative;border-top:1px solid rgba(255,255,255,.07)}
-  #fcues li::before{content:"";position:absolute;left:0;top:calc(.9vh + .52em);width:.36em;height:.36em;border-radius:50%;background:rgb(var(--hue))}
-  #timer{margin-top:auto;border-radius:max(18px,1.1vw);padding:2vh 1.6vw;display:flex;align-items:center;gap:1.4vw}
-  #tdig{font-size:max(64px,4.6vw);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1;min-width:3.1em}
+  .vid img,.vid video,.vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
+  .vid .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:16px}
+  .vid .ph svg{width:90px;color:rgba(255,255,255,.22)}
+  .num{position:absolute;top:14px;left:14px;z-index:1;font-size:16px;font-weight:700;padding:3px 11px;border-radius:99px;background:rgba(0,0,0,.6)}
+  .livetag{position:absolute;top:14px;right:14px;z-index:1;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#D2D2DA;display:none}
+  .cell.live .livetag{display:block}
+  .cap{padding:12px 18px 14px}
+  .cap .l1{display:flex;align-items:baseline;gap:14px}
+  .cap .nm{font-size:23px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+  .cap .bd{margin-left:auto;flex:none;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cap .cue{font-size:17px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden}
+  #tfocus{position:absolute;top:0;right:0;bottom:0;left:0;display:none}
+  #train.focus #tfocus{display:flex}#train.focus #tgrid{display:none}
+  #fvid{flex:1.3;border-radius:22px;overflow:hidden;display:flex;margin-right:46px;background:#08090B}
+  #fside{flex:1;display:flex;flex-direction:column;padding:8px 0}
+  #fname{font-size:50px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:8px 0 10px}
+  #fbadge{font-size:28px;font-weight:600;color:#DADAE2}
+  #fcues{list-style:none;margin:24px 0}
+  #fcues li{font-size:22px;line-height:30px;color:#D2D2DA;padding:10px 0 10px 26px;position:relative;border-top:1px solid rgba(255,255,255,.08)}
+  #fcues li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:rgb(var(--hue))}
+  #timer{margin-top:auto;border-radius:22px;padding:20px 30px;display:flex;align-items:center;gap:28px}
+  #tdig{font-size:88px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1;min-width:230px}
   #tdig.go{color:#34C759}
-  #tlab{font-size:max(15px,.8vw);color:var(--mute);margin-bottom:.4vh}
-  .rowb{display:flex;gap:.6vw;flex-wrap:wrap}
-  #fnav{margin-top:1.6vh}
-  .tfoot{font-size:max(15px,.8vw);color:var(--dim);margin-top:1.6vh}
+  #tlab{font-size:16px;color:var(--sub);margin-bottom:4px}
+  .rowb{display:flex;gap:12px;flex-wrap:wrap}
+  #fnav{margin-top:18px}
 
-  /* ---------- reference sheet ---------- */
-  #ref .pane{position:absolute;top:0;right:0;bottom:0;width:58vw;background:rgba(16,17,21,.82);-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);
-    border-left:1px solid var(--hair);padding:6vh 3.4vw 4vh;display:flex;flex-direction:column;animation:slide .45s var(--ease)}
-  @keyframes slide{from{transform:translateX(5vw);opacity:0}to{transform:none;opacity:1}}
-  #rtitle{font-size:max(38px,2.7vw);font-weight:700;letter-spacing:-.02em;margin:.8vh 0 1vh}
-  #rdesc{font-size:max(18px,1.05vw);color:var(--mute);line-height:1.45;max-width:46vw}
-  #rbodyw{flex:1;overflow:hidden;position:relative;margin-top:2vh}
+  /* snow cams */
+  #cbody{flex:1;min-height:0;display:flex;flex-direction:column}
+  .cgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);grid-gap:18px;margin-bottom:14px}
+  a.btn{color:var(--ink);text-decoration:none}
+  .cam .vid img{object-fit:cover}
+  .csec{font-size:17px;font-weight:600;color:var(--sub);margin:4px 0 10px}
+  .cam{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#15171B;cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s;position:relative}
+  .cam:focus{transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,255,255,.72),0 20px 50px rgba(0,0,0,.55);z-index:2}
+  .cam .cn{padding:10px 16px 12px;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden}
+  .cam .cn small{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:2px}
+
+  /* reference sheet */
+  #ref .pane{position:absolute;top:0;right:0;bottom:0;width:1120px;background:#111216;border-left:1px solid var(--hair);padding:64px 64px 40px;display:flex;flex-direction:column;animation:slide .45s var(--ease)}
+  @keyframes slide{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
+  #rtitle{font-size:50px;font-weight:700;letter-spacing:-.02em;margin:8px 0 10px}
+  #rdesc{font-size:20px;color:var(--sub);line-height:1.45}
+  #rbodyw{flex:1;overflow:hidden;position:relative;margin-top:20px}
   #rbody{transition:transform .4s var(--ease)}
-  .sh{font-size:max(15px,.8vw);font-weight:600;color:var(--mute);margin:2.2vh 0 .8vh}
-  .ri{display:flex;align-items:baseline;gap:1em;font-size:max(19px,1.08vw);line-height:1.4;padding:1vh 1vw;border-radius:.7vw;border:1.5px solid transparent;color:var(--ink);text-decoration:none}
-  .ri b{font-weight:600;flex:none;min-width:11em}
-  .ri span{color:rgba(235,235,245,.72)}
-  a.ri{cursor:pointer;background:rgba(255,255,255,.05);margin-bottom:.6vh}
-  a.ri small{margin-left:auto;color:var(--dim);font-size:max(15px,.8vw);white-space:nowrap}
-  a.ri:focus{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.12)}
+  .sh{font-size:16px;font-weight:600;color:var(--mute);margin:22px 0 8px}
+  .ri{display:flex;align-items:baseline;gap:20px;font-size:21px;line-height:1.4;padding:10px 18px;border-radius:14px;box-shadow:inset 0 0 0 2px transparent;color:var(--ink);text-decoration:none}
+  .ri b{font-weight:600;flex:none;width:270px}
+  .ri span{color:#C8C8D0}
+  a.ri{cursor:pointer;background:rgba(255,255,255,.05);margin-bottom:6px}
+  a.ri small{margin-left:auto;color:var(--mute);font-size:16px;white-space:nowrap}
+  a.ri:focus{box-shadow:inset 0 0 0 2px rgba(255,255,255,.72);background:rgba(255,255,255,.12)}
 
-  /* ---------- link manager ---------- */
-  #mgr .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1560px,86vw);max-height:92vh;overflow:hidden;border-radius:max(22px,1.4vw);
-    background:rgba(22,23,28,.86);padding:4vh 2.6vw;display:grid;grid-template-columns:1.15fr 1fr;gap:2.4vw;box-shadow:0 4vh 12vh rgba(0,0,0,.6)}
-  #mgr h2{font-size:max(32px,2.1vw);font-weight:700;letter-spacing:-.02em;margin:.5vh 0 1.6vh}
-  .lab{font-size:max(15px,.78vw);font-weight:600;color:var(--mute);margin:1.4vh 0 .7vh}
-  .chips{display:flex;flex-wrap:wrap;gap:.5vw}
-  .ch{font-size:max(16px,.88vw);font-weight:600;padding:.45em .95em;border-radius:99px;background:rgba(255,255,255,.07);border:1.5px solid transparent;cursor:pointer}
+  /* link manager */
+  #mgr .box{position:absolute;left:150px;top:60px;width:1620px;height:960px;overflow:hidden;border-radius:28px;background:#17181D;border:1px solid var(--hair);padding:40px 50px;display:flex;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+  #mgr .colA{flex:1.15;margin-right:46px}#mgr .colB{flex:1}
+  #mgr h2{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:4px 0 14px}
+  .lab{font-size:15px;font-weight:600;color:var(--mute);margin:13px 0 7px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .ch{font-size:17px;font-weight:600;padding:8px 17px;border-radius:99px;background:rgba(255,255,255,.07);border:2px solid transparent;cursor:pointer}
   .ch.sel{background:rgba(255,255,255,.24)}
-  .ch:focus,.inp:focus,.li:focus,.sw:focus{border-color:rgba(255,255,255,.75)}
-  .sw{width:max(40px,2.2vw);height:max(40px,2.2vw);border-radius:50%;border:3px solid transparent;cursor:pointer}
-  .sw.sel{box-shadow:0 0 0 2px #0B0C0F,0 0 0 4px #fff}
-  .icb{width:max(50px,2.8vw);height:max(50px,2.8vw);border-radius:.8vw;display:flex;align-items:center;justify-content:center;padding:0}
+  .ch:focus,.inp:focus,.li:focus,.sw:focus{border-color:rgba(255,255,255,.8)}
+  .sw{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+  .sw.sel{box-shadow:0 0 0 2px #17181D,0 0 0 4px #fff}
+  .icb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:0}
   .icb svg{width:56%;height:56%}
-  .inp{width:100%;font-size:max(18px,1.02vw);padding:.55em .8em;border-radius:.7vw;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.12)}
+  .inp{width:100%;font-size:19px;padding:10px 15px;border-radius:13px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.12)}
   textarea.inp{resize:none;line-height:1.4}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
-  .btns{display:flex;gap:.6vw;margin-top:2vh;flex-wrap:wrap}
-  .btn.pri{background:rgba(255,255,255,.92);color:#111}
-  #mlist{max-height:36vh;overflow:hidden;position:relative}
+  .two{display:flex;gap:18px}.two>div{flex:1}
+  .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn.pri{background:rgba(255,255,255,.94);color:#111}
+  #mlist{height:400px;overflow:hidden;position:relative}
   #mlistin{transition:transform .3s var(--ease)}
-  .lirow{display:flex;gap:.5vw;align-items:center;margin-bottom:.6vh}
-  .li{flex:1;display:flex;align-items:center;gap:.8vw;padding:.5em .8em;border-radius:.7vw;background:rgba(255,255,255,.06);border:1.5px solid transparent;cursor:pointer;text-align:left}
-  .li .d{width:.7em;height:.7em;border-radius:50%;flex:none}
+  .lirow{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+  .li{flex:1;display:flex;align-items:center;gap:14px;padding:9px 15px;border-radius:13px;background:rgba(255,255,255,.06);border:2px solid transparent;cursor:pointer;text-align:left}
+  .li .d{width:13px;height:13px;border-radius:50%;flex:none}
   .li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-  .li small{margin-left:auto;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
-  #mio{height:13vh;margin-top:1vh;font-size:max(14px,.76vw);font-family:ui-monospace,Menlo,Consolas,monospace}
-  #mmsg{font-size:max(16px,.85vw);color:rgba(235,235,245,.85);min-height:1.4em;margin-top:1vh}
+  .li small{margin-left:auto;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+  #mio{height:150px;margin-top:10px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  #mmsg{font-size:17px;color:#DADAE2;min-height:24px;margin-top:10px}
 </style>
 
-<div id="train" class="ov"><div class="pane">
-  <div id="thead">
-    <div><div class="k" id="tkick">Training session</div><h2 id="ttitle">—</h2><div id="tmeta"></div></div>
-    <div id="seg" class="glass"><button class="btn nav on" id="segGrid">6-Up Multiview</button><button class="btn nav" id="segFocus">Single Focus</button></div>
+<div id="train" class="ov"><div class="full">
+  <div class="ohead">
+    <div><div class="k">Training session</div><h2 class="otitle" id="ttitle">—</h2><div class="ometa" id="tmeta"></div></div>
+    <div class="oright">
+      <button class="btn nav" id="tMotion">Motion: 2 at a time</button>
+      <div class="seg glass"><button class="btn nav on" id="segGrid">6-Up Multiview</button><button class="btn nav" id="segFocus">Single Focus</button></div>
+    </div>
   </div>
   <div id="tbody">
     <div id="tgrid"></div>
     <div id="tfocus">
-      <div id="fvid" class="glass"></div>
+      <div id="fvid"></div>
       <div id="fside">
         <div class="k" id="fkick">Exercise 1 of 6</div>
         <h3 id="fname">—</h3>
@@ -216,19 +232,28 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
       </div>
     </div>
   </div>
-  <div class="tfoot">OK on a card opens it large with the rest timer · BACK steps out</div>
+  <div class="ofoot" id="tfoot">OK on a card opens it large with the rest timer · BACK steps out</div>
 </div></div>
 
-<div id="ref" class="ov"><div class="scrim" data-close></div><div class="pane">
-  <div class="k" id="rkick">Reference sheet</div>
+<div id="cams" class="ov"><div class="full">
+  <div class="ohead">
+    <div><div class="k">Game Day &amp; Outdoors</div><h2 class="otitle">Snow cams</h2><div class="ometa" id="cmeta">Banff camera frames refresh every minute. Perfect North and Snowshoe lock their live players to their own sites, so those open in the browser.</div></div>
+    <div class="oright"><button class="btn nav" data-close>Close</button></div>
+  </div>
+  <div id="cbody"></div>
+  <div class="ofoot">OK on a camera opens that resort's own page · BACK closes</div>
+</div></div>
+
+<div id="ref" class="ov"><div class="scrim2" data-close></div><div class="pane">
+  <div class="k">Reference sheet</div>
   <h2 id="rtitle">—</h2>
   <p id="rdesc"></p>
   <div id="rbodyw"><div id="rbody"></div></div>
   <div class="btns"><button class="btn nav" data-close>Close</button></div>
 </div></div>
 
-<div id="mgr" class="ov"><div class="scrim" data-close></div><div class="box glass">
-  <div>
+<div id="mgr" class="ov"><div class="scrim2" data-close></div><div class="box">
+  <div class="colA">
     <div class="k">Manage links</div>
     <h2 id="mtitle">Add a tile</h2>
     <div class="lab">Row</div><div class="chips" id="mcat"></div>
@@ -236,13 +261,16 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
       <div><div class="lab">Title</div><input class="inp nav" id="fTitle" placeholder="e.g. Local news"></div>
       <div><div class="lab">Subtitle</div><input class="inp nav" id="fSub" placeholder="one short line"></div>
     </div>
-    <div class="lab">URL</div><input class="inp nav" id="fUrl" placeholder="https://">
-    <div class="lab">Quick brief · up to 3 lines shown in the hero</div><textarea class="inp nav" id="fBrief" rows="3" placeholder="One line per bullet"></textarea>
+    <div class="two">
+      <div><div class="lab">URL</div><input class="inp nav" id="fUrl" placeholder="https://"></div>
+      <div><div class="lab">Your own image · optional web address</div><input class="inp nav" id="fImg" placeholder="https://…jpg"></div>
+    </div>
+    <div class="lab">Quick brief · 3 lines shown in the hero</div><textarea class="inp nav" id="fBrief" rows="3" placeholder="One line per bullet"></textarea>
     <div class="lab">Colour</div><div class="chips" id="mcol"></div>
-    <div class="lab">Icon</div><div class="chips" id="mico"></div>
+    <div class="lab">Artwork style</div><div class="chips" id="mico"></div>
     <div class="btns"><button class="btn pri nav" id="mSave">Save tile</button><button class="btn nav" id="mNew">New</button><button class="btn nav" data-close>Close</button></div>
   </div>
-  <div>
+  <div class="colB">
     <div class="lab" style="margin-top:0">Tiles in this row · OK to edit</div>
     <div id="mlist"><div id="mlistin"></div></div>
     <div class="lab">Backup</div>
@@ -251,108 +279,131 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     <div id="mmsg"></div>
   </div>
 </div></div>
+</div>
 
 <script>
 /* =====================================================================
    LAUNCHER_CONFIG — edit this to change the home screen.
    Row:  { id, title, hue, tiles:[...] }      hue = "r,g,b" room-light tint for the row
-   Tile: { title, subtitle, url, accentColor, iconType, size?, brief?, action? }
-     url    any web address, or:
-            "gym:<session>"  opens the training view (see GYM_SESSIONS)
-            "ref:<sheet>"    opens a reference sheet (see REF_SHEETS)
-            ""               an empty slot; press OK on it to set a link
-     brief  up to 3 short lines shown in the hero when the tile is focused
-     action the hero button label (defaults to "Open")
-     size   "hero" for a wider card
+   Tile: { title, subtitle, url, accentColor, iconType, brief, size?, action?, image?, art? }
+     url     any web address, or:
+             "gym:<session>"  the training view (see GYM_SESSIONS)
+             "ref:<sheet>"    a reference sheet (see REF_SHEETS)
+             "cams:"          the snow-cam wall (see SNOW_CAMS)
+             ""               an empty slot; press OK on it to set a link
+     brief   3 short lines shown in the hero when the tile is focused
+     iconType picks the tile's drawing: film play tv (plain wordmark), ball mountain car radar sun
+             mic plan column book city printer laser table joint cube node docs dumbbell stretch chart
+     image   optional web address of your own picture; it replaces the drawing
+     action  the hero button label (defaults to "Open")
+     size    "hero" for a wider card
    Edits made with "+ Manage" are saved in this browser. Use Export config
    to copy them back into this file permanently.
    ===================================================================== */
+const YT = "https://www.youtube.com/@";
 const LAUNCHER_CONFIG = [
   { id:"cinema", title:"Cinema & Media", hue:"217,140,72", tiles:[
     { title:"Jellyfin", subtitle:"Your library on the MSI", url:"http://192.168.50.220:8096", accentColor:"#E0A15C", iconType:"film", size:"hero", action:"Open Jellyfin",
-      brief:["Your own movies and shows, with posters and resume","Runs on the MSI at 192.168.50.220, so the laptop must be home and awake","The Jellyfin app on the TV plays smoother than this browser view"] },
-    { title:"YouTube", subtitle:"TV layout", url:"https://www.youtube.com/tv", accentColor:"#FF6259", iconType:"play", brief:["YouTube's 10-foot interface","Signed-in subscriptions and history","The native LG YouTube app is faster if you have it"] },
-    { title:"Netflix", subtitle:"Subscription", url:"https://www.netflix.com", accentColor:"#FF6259", iconType:"tv" },
-    { title:"Prime Video", subtitle:"Subscription", url:"https://www.primevideo.com", accentColor:"#5AA9F0", iconType:"tv" },
-    { title:"Tubi", subtitle:"Free movies & series", url:"https://tubitv.com", accentColor:"#C9A0FF", iconType:"film", brief:["Large free catalog, ad-supported","No account needed","Good for older films and cult titles"] },
-    { title:"Pluto TV", subtitle:"Free live channels", url:"https://pluto.tv", accentColor:"#FFD35C", iconType:"tv", brief:["Hundreds of free live channels","News, movies, sports talk, classic TV","No account needed"] },
-    { title:"Plex", subtitle:"Free movies + live TV", url:"https://watch.plex.tv", accentColor:"#F0B429", iconType:"play" },
-    { title:"The Roku Channel", subtitle:"Free movies & live TV", url:"https://therokuchannel.roku.com", accentColor:"#B58CFF", iconType:"tv" },
-    { title:"Kanopy", subtitle:"Free with a library card", url:"https://www.kanopy.com", accentColor:"#9BC27A", iconType:"film", brief:["Free films through a public or university library","Strong on documentaries and world cinema","Try your UK login"] },
-    { title:"Hoopla", subtitle:"Library streaming", url:"https://www.hoopladigital.com", accentColor:"#6FC3D9", iconType:"film" },
-    { title:"Internet Archive", subtitle:"Public-domain features", url:"https://archive.org/details/feature_films", accentColor:"#B9B4AA", iconType:"film" },
-    { title:"PBS", subtitle:"Documentaries & Frontline", url:"https://www.pbs.org", accentColor:"#6EA8FF", iconType:"tv" },
-    { title:"Criterion Channel", subtitle:"Film history & the canon", url:"https://www.criterionchannel.com", accentColor:"#D8D3C8", iconType:"film" },
-    { title:"Crunchyroll", subtitle:"Anime, sub & dub", url:"https://www.crunchyroll.com", accentColor:"#FF9A4A", iconType:"play" },
-    { title:"Peacock", subtitle:"Movies, series, live sports", url:"https://www.peacocktv.com", accentColor:"#8FB7FF", iconType:"tv" },
-    { title:"Web Media 1", subtitle:"Press OK to set a link", url:"", accentColor:"#8E97A3", iconType:"plus" },
-    { title:"Web Media 2", subtitle:"Press OK to set a link", url:"", accentColor:"#8E97A3", iconType:"plus" }
+      brief:["Your own movies and shows, with posters and resume","Runs on the MSI, so the laptop must be home and awake","The Jellyfin app on the TV plays smoother than this browser view"] },
+    { title:"YouTube", subtitle:"TV layout", url:"https://www.youtube.com/tv", accentColor:"#FF6259", iconType:"play", brief:["YouTube's 10-foot interface","Your subscriptions and history once signed in","The native LG YouTube app is faster if you have it"] },
+    { title:"Netflix", subtitle:"Subscription", url:"https://www.netflix.com", accentColor:"#E5484D", iconType:"tv", brief:["Your Netflix profiles and watch list","Subscription required","The native LG Netflix app handles 4K and Dolby better"] },
+    { title:"Prime Video", subtitle:"Subscription", url:"https://www.primevideo.com", accentColor:"#5AA9F0", iconType:"tv", brief:["Prime originals, rentals and purchases","Included with a Prime membership","The native LG Prime Video app plays smoother"] },
+    { title:"Tubi", subtitle:"Free movies & series", url:"https://tubitv.com", accentColor:"#B58CFF", iconType:"film", brief:["Large free catalog, ad-supported","No account needed","Good for older films and cult titles"] },
+    { title:"Pluto TV", subtitle:"Free live channels", url:"https://pluto.tv", accentColor:"#E3C04F", iconType:"tv", brief:["Hundreds of free live channels","News, movies, sports talk and classic TV","No account needed"] },
+    { title:"Plex", subtitle:"Free movies + live TV", url:"https://watch.plex.tv", accentColor:"#E5A00D", iconType:"play", brief:["Free ad-supported movies and shows","Live channels with a guide","No account needed to start watching"] },
+    { title:"The Roku Channel", subtitle:"Free movies & live TV", url:"https://therokuchannel.roku.com", accentColor:"#9B6DFF", iconType:"tv", brief:["Free movies, series and live channels","Ad-supported; no Roku device needed","Signing in is optional"] },
+    { title:"Kanopy", subtitle:"Free with a library card", url:"https://www.kanopy.com", accentColor:"#7FB069", iconType:"film", brief:["Free films through a public or university library","Strong on documentaries and world cinema","Try your UK login"] },
+    { title:"Hoopla", subtitle:"Library streaming", url:"https://www.hoopladigital.com", accentColor:"#4FB3D9", iconType:"film", brief:["Movies, shows and audiobooks from a public library","Sign in with a library card","A set number of borrows each month"] },
+    { title:"Internet Archive", subtitle:"Public-domain features", url:"https://archive.org/details/feature_films", accentColor:"#A8A39A", iconType:"film", brief:["Thousands of public-domain feature films","Free, no account, no ads","Silent era, noir and early science fiction"] },
+    { title:"PBS", subtitle:"Documentaries & Frontline", url:"https://www.pbs.org", accentColor:"#4C8DF0", iconType:"tv", brief:["Frontline, NOVA and American Experience","Many full episodes are free","KET is the Kentucky station"] },
+    { title:"Criterion Channel", subtitle:"Film history & the canon", url:"https://www.criterionchannel.com", accentColor:"#B9B4AA", iconType:"film", brief:["Classic and contemporary film, curated","Director retrospectives and essays","Subscription"] },
+    { title:"Crunchyroll", subtitle:"Anime, sub & dub", url:"https://www.crunchyroll.com", accentColor:"#F78B2D", iconType:"play", brief:["The largest licensed anime catalog","Subbed and dubbed, with new episodes weekly","Subscription"] },
+    { title:"Peacock", subtitle:"Movies, series, live sports", url:"https://www.peacocktv.com", accentColor:"#6E8BFF", iconType:"tv", brief:["NBC and Universal movies and series","Premier League, Sunday Night Football and NBA games","Subscription"] },
+    { title:"Web Media 1", subtitle:"Press OK to set a link", url:"", accentColor:"#8E97A3", iconType:"plus", brief:["An empty slot","Press OK to give it a title and a web address","It saves on this TV"] },
+    { title:"Web Media 2", subtitle:"Press OK to set a link", url:"", accentColor:"#8E97A3", iconType:"plus", brief:["An empty slot","Press OK to give it a title and a web address","It saves on this TV"] }
   ]},
   { id:"gameday", title:"Game Day & Outdoors", hue:"104,136,186", tiles:[
     { title:"UK Athletics", subtitle:"Wildcats schedule & scores", url:"https://ukathletics.com", accentColor:"#5B8DEF", iconType:"ball", size:"hero", live:"uk", action:"Open UK Athletics",
-      brief:["Men's basketball: loading the latest score…","Next game loads here","Full schedules for every sport on ukathletics.com"] },
-    { title:"ESPN", subtitle:"ESPN+ & SEC Network", url:"https://www.espn.com/watch/", accentColor:"#FF6259", iconType:"ball", brief:["Live games with ESPN+ or a TV provider login","SEC Network and SEC Network+ streams","College football, basketball and more"] },
-    { title:"Paramount+", subtitle:"UFC cards & NFL on CBS", url:"https://www.paramountplus.com", accentColor:"#5AA9F0", iconType:"tv", brief:["UFC events and fight nights","NFL on CBS and Champions League","Subscription"] },
-    { title:"YouTube TV", subtitle:"Live channels", url:"https://tv.youtube.com", accentColor:"#FF6259", iconType:"tv" },
-    { title:"Fox Sports", subtitle:"Live with a provider login", url:"https://www.foxsports.com/live", accentColor:"#7FA2D6", iconType:"ball" },
-    { title:"Snow cams", subtitle:"Perfect North · Snowshoe · Banff", url:"ref:snowcams", accentColor:"#A9CCF0", iconType:"mountain", action:"Open snow cams",
-      brief:["Perfect North Slopes, Indiana — the closest hill to Lexington","Snowshoe Mountain, West Virginia — the big weekend trip","Banff: Sunshine, Lake Louise and Norquay cameras"] },
-    { title:"Overlanding builds", subtitle:"Rigs, routes, camp setups", url:"https://www.youtube.com/results?search_query=overlanding+build", accentColor:"#C2A476", iconType:"car" },
-    { title:"Porsche builds", subtitle:"Restorations, safari 911s", url:"https://www.youtube.com/results?search_query=porsche+911+safari+build", accentColor:"#E3C04F", iconType:"car" },
+      brief:["Men's basketball: the latest score loads here","The next game loads here","Full schedules for every sport on ukathletics.com"] },
+    { title:"ESPN", subtitle:"ESPN+ & SEC Network", url:"https://www.espn.com/watch/", accentColor:"#E5484D", iconType:"tv", brief:["Live games with ESPN+ or a TV provider login","SEC Network and SEC Network+ streams","College football, basketball and more"] },
+    { title:"Paramount+", subtitle:"UFC cards & NFL on CBS", url:"https://www.paramountplus.com", accentColor:"#4C8DF0", iconType:"tv", brief:["UFC events and fight nights","NFL on CBS and Champions League","Subscription"] },
+    { title:"YouTube TV", subtitle:"Live channels", url:"https://tv.youtube.com", accentColor:"#FF6259", iconType:"tv", brief:["Live cable channels over the internet","ESPN, SEC Network, CBS, Fox and NBC","Subscription, with cloud DVR"] },
+    { title:"Fox Sports", subtitle:"Live with a provider login", url:"https://www.foxsports.com/live", accentColor:"#6E8BFF", iconType:"tv", brief:["Live Fox and FS1 games","Needs a TV provider login","College football Saturdays and NFL Sundays"] },
+    { title:"Snow cams", subtitle:"Perfect North · Snowshoe · Banff", url:"cams:", accentColor:"#A9CCF0", iconType:"mountain", action:"Open snow cams",
+      brief:["Banff: Sunshine, Lake Louise and Norquay camera frames, refreshed each minute","Perfect North and Snowshoe: one press opens each resort's live cameras","Their live players are locked to the resorts' own sites"] },
+    { title:"Expedition Overland", subtitle:"Rigs, routes, camp systems", url:YT+"ExpeditionOverland/videos", accentColor:"#C2A476", iconType:"car", brief:["Long-form overland expedition series","Vehicle builds, routes and camp systems","Opens the channel's videos"] },
+    { title:"Porsche 911 builds", subtitle:"Rennch restoration channel", url:YT+"rennch./videos", accentColor:"#E3C04F", iconType:"car", brief:["Air-cooled 911 restoration and DIY","Step-by-step garage builds","Opens the Rennch channel's videos"] },
     { title:"Radar", subtitle:"National Weather Service", url:"https://radar.weather.gov", accentColor:"#7FD1C2", iconType:"radar", brief:["Live national radar loop","Zoom to Lexington for storms","No ads"] },
-    { title:"Lexington forecast", subtitle:"NWS Louisville office", url:"https://www.weather.gov/lmk/", accentColor:"#7FD1C2", iconType:"sun" }
+    { title:"Lexington forecast", subtitle:"NWS Louisville office", url:"https://www.weather.gov/lmk/", accentColor:"#7FD1C2", iconType:"sun", brief:["The NWS office that covers central Kentucky","Hourly graph, alerts and the forecast discussion","No ads"] }
   ]},
   { id:"arch", title:"Architecture & Studio", hue:"120,160,160", tiles:[
     { title:"Transit Center Thesis", subtitle:"Lextran downtown · ARC 749", url:"ref:thesis", accentColor:"#8FC4BE", iconType:"city", size:"hero", action:"Open Reference Sheet",
       brief:["Redeveloping the downtown Lextran transit center and its parking garage","ARC 749 research book now; the design semester is spring","Needs a clear site, a clear problem and a defined building type"] },
     { title:"Denham-Blythe Standards", subtitle:"Office notes — add yours", url:"ref:db", accentColor:"#9DB4C8", iconType:"docs", action:"Open Reference Sheet",
-      brief:["A blank sheet for the office's Revit and drawing standards","Nothing here is Denham-Blythe's real standard yet","Add your own lines in + Manage, or send them to Claude"] },
+      brief:["A blank sheet for the office's Revit and drawing standards","Nothing here is Denham-Blythe's real standard yet","Send Claude the real ones to fill it in"] },
     { title:"Rhino / Grasshopper Reference", subtitle:"Commands & shortcuts", url:"ref:rhino", accentColor:"#A8C38A", iconType:"node", action:"Open Reference Sheet",
       brief:["Rhino commands you reach for most: Trim, Split, Loft, Sweep2, Make2D","Grasshopper: double-click the canvas to search, Ctrl+Q toggles preview","Data trees: Graft adds branches, Flatten removes them"] },
     { title:"Precedent & Detail Library", subtitle:"Where to look first", url:"ref:precedents", accentColor:"#C9C3B6", iconType:"column", action:"Open Reference Sheet",
-      brief:["ArchDaily and Divisare for projects and photographs","Atlas of Places for maps and drawings","UK Libraries for books, journals and Avery Index"] },
-    { title:"Harvard GSD", subtitle:"Public lectures", url:"https://www.youtube.com/results?search_query=Harvard+GSD+lecture", accentColor:"#D4B98C", iconType:"mic", brief:["Full-length public lectures and reviews","Search a name you would cite in studio","About an hour each"] },
-    { title:"Yale Architecture", subtitle:"Lecture series", url:"https://www.youtube.com/results?search_query=Yale+School+of+Architecture+lecture", accentColor:"#7F9FD6", iconType:"mic", brief:["Yale School of Architecture lecture series","Practitioners and historians","About an hour each"] },
-    { title:"Louisiana Channel", subtitle:"Architect interviews", url:"https://www.youtube.com/results?search_query=Louisiana+Channel+architect", accentColor:"#D8D3C8", iconType:"mic", brief:["Short filmed interviews with architects","Calm, well shot, 10–30 minutes","Good for how people talk about their work"] },
-    { title:"Stewart Hicks", subtitle:"Design ideas, explained", url:"https://www.youtube.com/results?search_query=Stewart+Hicks+architecture", accentColor:"#E0A15C", iconType:"plan", brief:["Why buildings and cities work the way they do","10–20 minute videos","A good warm-up before studio"] },
-    { title:"30X40 Design Workshop", subtitle:"Residential process", url:"https://www.youtube.com/results?search_query=30X40+Design+Workshop", accentColor:"#C2A476", iconType:"plan", brief:["A working architect's residential process","Drawing, modeling and client workflow","Useful for practice, not just school"] },
-    { title:"The B1M", subtitle:"Construction & megaprojects", url:"https://www.youtube.com/results?search_query=The+B1M", accentColor:"#F0C75E", iconType:"city", brief:["How large buildings and infrastructure get built","Transit hubs and stations come up often","10–20 minute videos"] },
+      brief:["ArchDaily and Divisare for projects and photographs","Atlas of Places for maps and drawings","UK Libraries for books and journals"] },
+    { title:"Harvard GSD", subtitle:"Public lectures", url:YT+"TheHarvardGSD/videos", accentColor:"#D4B98C", iconType:"mic", brief:["Full-length public lectures and reviews","About an hour each","Opens the channel's videos"] },
+    { title:"Yale Architecture", subtitle:"Lecture series", url:YT+"yalearch/videos", accentColor:"#7F9FD6", iconType:"mic", brief:["Yale School of Architecture lecture series","Practitioners and historians","Opens the channel's videos"] },
+    { title:"Louisiana Channel", subtitle:"Architect interviews", url:YT+"thelouisianachannel/videos", accentColor:"#D8D3C8", iconType:"mic", brief:["Short filmed interviews with architects and artists","Calm, well shot, 10 to 30 minutes","Opens the channel's videos"] },
+    { title:"Stewart Hicks", subtitle:"Design ideas, explained", url:YT+"stewarthicks/videos", accentColor:"#E0A15C", iconType:"plan", brief:["Why buildings and cities work the way they do","10 to 20 minute videos","Opens the channel's videos"] },
+    { title:"30X40 Design Workshop", subtitle:"Residential process", url:YT+"30by40/videos", accentColor:"#C2A476", iconType:"plan", brief:["A working architect's residential process","Drawing, modeling and client workflow","Opens the channel's videos"] },
+    { title:"The B1M", subtitle:"Construction & megaprojects", url:YT+"TheB1M/videos", accentColor:"#F0C75E", iconType:"city", brief:["How large buildings and infrastructure get built","Transit hubs and stations come up often","Opens the channel's videos"] },
     { title:"ArchDaily", subtitle:"Projects & drawings", url:"https://www.archdaily.com", accentColor:"#A9B6C2", iconType:"column", brief:["The largest project database","Filter by building type for precedents","Plans and sections on most posts"] },
-    { title:"Divisare", subtitle:"Project photography", url:"https://divisare.com", accentColor:"#D8D3C8", iconType:"column", brief:["Curated, ad-free project photography","Strong on European practices","Browse by material or program"] },
+    { title:"Divisare", subtitle:"Project photography", url:"https://divisare.com", accentColor:"#D8D3C8", iconType:"column", brief:["Curated project photography without ads","Strong on European practices","Browse by material or program"] },
     { title:"Atlas of Places", subtitle:"Maps, drawings, essays", url:"https://www.atlasofplaces.com", accentColor:"#A8C38A", iconType:"plan", brief:["Maps, drawings and essays on territory","Good for site and urban research","Slow reading"] },
     { title:"UK Libraries", subtitle:"Your school library", url:"https://libraries.uky.edu", accentColor:"#5B8DEF", iconType:"book", brief:["Books, journals and databases with your UK login","Design Library holdings","Interlibrary loan for anything missing"] }
   ]},
   { id:"shop", title:"Shop, CAD & Fabrication", hue:"176,128,84", tiles:[
     { title:"MakerWorld", subtitle:"Bambu Lab models", url:"https://makerworld.com", accentColor:"#6FCB85", iconType:"printer", size:"hero", brief:["Bambu Lab's model library","Print profiles tuned for the P1S","Send to the printer from Bambu Studio or Handy"] },
-    { title:"Printables", subtitle:"Prusa community models", url:"https://www.printables.com", accentColor:"#FF9A4A", iconType:"printer" },
-    { title:"xTool Projects", subtitle:"Laser project library", url:"https://www.atomm.com", accentColor:"#6EA8FF", iconType:"laser" },
-    { title:"Blacktail Studio", subtitle:"Statement furniture", url:"https://www.youtube.com/results?search_query=Blacktail+Studio", accentColor:"#C99564", iconType:"table" },
-    { title:"Ishitani Furniture", subtitle:"Japanese joinery", url:"https://www.youtube.com/results?search_query=Ishitani+Furniture", accentColor:"#D9B58A", iconType:"joint" },
-    { title:"Revit Help", subtitle:"Autodesk docs", url:"https://help.autodesk.com", accentColor:"#5AA9F0", iconType:"docs" },
-    { title:"Revit API Docs", subtitle:"For pyRevit & add-ins", url:"https://www.revitapidocs.com", accentColor:"#5AA9F0", iconType:"cube" },
-    { title:"Rhino Learn", subtitle:"Rhino 8 docs & tutorials", url:"https://www.rhino3d.com/learn/", accentColor:"#B5BDC6", iconType:"cube" },
-    { title:"Grasshopper", subtitle:"Parametric community", url:"https://www.grasshopper3d.com", accentColor:"#93C06E", iconType:"node" },
-    { title:"Twinmotion", subtitle:"Render & animation", url:"https://www.twinmotion.com", accentColor:"#F0C75E", iconType:"sun" }
+    { title:"Printables", subtitle:"Prusa community models", url:"https://www.printables.com", accentColor:"#FF9A4A", iconType:"printer", brief:["Prusa's community model library","Files work with any printer, including the P1S","Good for functional parts"] },
+    { title:"xTool Projects", subtitle:"Laser project library", url:"https://www.atomm.com", accentColor:"#6EA8FF", iconType:"laser", brief:["xTool's laser project community","Files with material and power settings","Filter by machine"] },
+    { title:"Blacktail Studio", subtitle:"Statement furniture", url:YT+"BlacktailStudio/videos", accentColor:"#C99564", iconType:"table", brief:["Large slab and epoxy furniture builds","The full process, mistakes included","Opens the channel's videos"] },
+    { title:"Ishitani Furniture", subtitle:"Japanese joinery", url:YT+"ISHITANIFURNITURE/videos", accentColor:"#D9B58A", iconType:"joint", brief:["Japanese joinery furniture with no narration","Hand-cut joints and careful finishing","Opens the channel's videos"] },
+    { title:"Revit Help", subtitle:"Autodesk docs", url:"https://help.autodesk.com", accentColor:"#5AA9F0", iconType:"docs", brief:["Autodesk's official product help","Search by command or error message","Pick Revit and your version first"] },
+    { title:"Revit API Docs", subtitle:"For pyRevit & add-ins", url:"https://www.revitapidocs.com", accentColor:"#5AA9F0", iconType:"cube", brief:["Searchable Revit API reference","Classes, methods and properties by version","Keep it open beside pyRevit while scripting"] },
+    { title:"Rhino Learn", subtitle:"Rhino 8 docs & tutorials", url:"https://www.rhino3d.com/learn/", accentColor:"#B5BDC6", iconType:"cube", brief:["Official Rhino tutorials and user guides","Level 1 and Level 2 training manuals","Grasshopper getting-started guides"] },
+    { title:"Grasshopper", subtitle:"Parametric community", url:"https://www.grasshopper3d.com", accentColor:"#93C06E", iconType:"node", brief:["The original Grasshopper community forum","Example files and years of answers","Newer questions live on the McNeel forum"] },
+    { title:"Twinmotion", subtitle:"Render & animation", url:"https://www.twinmotion.com", accentColor:"#F0C75E", iconType:"sun", brief:["Real-time rendering from Epic Games","Direct link from Revit and Rhino","Tutorials and release notes"] }
   ]},
   { id:"train", title:"Training & Fuel", hue:"88,168,136", tiles:[
     { title:"Today’s session", subtitle:"Picked by weekday", url:"gym:today", accentColor:"#6FD3A8", iconType:"dumbbell", size:"hero" },
-    { title:"Upper Hypertrophy: Chest & Back", subtitle:"6 moves · DB, bench, cable", url:"gym:upper", accentColor:"#6FD3A8", iconType:"chest" },
-    { title:"Arm Focus: Preacher & Reverse Curls", subtitle:"6 moves · EZ bar, DB, cable", url:"gym:armfocus", accentColor:"#6FD3A8", iconType:"ezbar" },
-    { title:"Balcony Cable & Dumbbell Circuit", subtitle:"6 moves · cable, DB", url:"gym:balcony", accentColor:"#6FD3A8", iconType:"cable" },
-    { title:"Chest", subtitle:"6 moves", url:"gym:chest", accentColor:"#8FC4BE", iconType:"chest" },
-    { title:"Back", subtitle:"6 moves", url:"gym:back", accentColor:"#8FC4BE", iconType:"back" },
-    { title:"Shoulders", subtitle:"6 moves", url:"gym:shoulders", accentColor:"#8FC4BE", iconType:"shoulder" },
-    { title:"Arms", subtitle:"6 moves", url:"gym:arms", accentColor:"#8FC4BE", iconType:"ezbar" },
-    { title:"Legs", subtitle:"6 moves", url:"gym:legs", accentColor:"#8FC4BE", iconType:"leg" },
-    { title:"Abs", subtitle:"6 moves", url:"gym:abs", accentColor:"#8FC4BE", iconType:"core" },
+    { title:"Upper Hypertrophy: Chest & Back", subtitle:"6 moves · DB, bench, cable", url:"gym:upper", accentColor:"#6FD3A8", iconType:"dumbbell" },
+    { title:"Arm Focus: Preacher & Reverse Curls", subtitle:"6 moves · EZ bar, DB, cable", url:"gym:armfocus", accentColor:"#6FD3A8", iconType:"dumbbell" },
+    { title:"Balcony Cable & Dumbbell Circuit", subtitle:"6 moves · cable, DB", url:"gym:balcony", accentColor:"#6FD3A8", iconType:"dumbbell" },
+    { title:"Chest", subtitle:"6 moves", url:"gym:chest", accentColor:"#8FC4BE", iconType:"dumbbell" },
+    { title:"Back", subtitle:"6 moves", url:"gym:back", accentColor:"#8FC4BE", iconType:"dumbbell" },
+    { title:"Shoulders", subtitle:"6 moves", url:"gym:shoulders", accentColor:"#8FC4BE", iconType:"dumbbell" },
+    { title:"Arms", subtitle:"6 moves", url:"gym:arms", accentColor:"#8FC4BE", iconType:"dumbbell" },
+    { title:"Legs", subtitle:"6 moves", url:"gym:legs", accentColor:"#8FC4BE", iconType:"dumbbell" },
+    { title:"Abs", subtitle:"6 moves", url:"gym:abs", accentColor:"#8FC4BE", iconType:"dumbbell" },
     { title:"Band stretch", subtitle:"6 stretches · 12 min", url:"gym:stretch", accentColor:"#7FD1C2", iconType:"stretch" },
-    { title:"Jeff Nippard", subtitle:"Evidence-based training", url:"https://www.youtube.com/results?search_query=Jeff+Nippard", accentColor:"#6EA8FF", iconType:"play" },
-    { title:"Renaissance Periodization", subtitle:"Hypertrophy & diet", url:"https://www.youtube.com/results?search_query=Renaissance+Periodization", accentColor:"#FF6259", iconType:"play" },
-    { title:"Alan Thrall", subtitle:"Barbell technique", url:"https://www.youtube.com/results?search_query=Alan+Thrall", accentColor:"#B9B4AA", iconType:"play" },
-    { title:"Stronger By Science", subtitle:"Research, made usable", url:"https://www.strongerbyscience.com", accentColor:"#7F9FD6", iconType:"chart" },
-    { title:"High-protein meal prep", subtitle:"Cheap, repeatable meals", url:"https://www.youtube.com/results?search_query=high+protein+meal+prep+cheap", accentColor:"#9BC27A", iconType:"meal" }
+    { title:"Jeff Nippard", subtitle:"Evidence-based training", url:YT+"JeffNippard/videos", accentColor:"#6EA8FF", iconType:"chart", brief:["Science-based lifting technique and programming","Exercise rankings and form breakdowns","Opens the channel's videos"] },
+    { title:"Renaissance Periodization", subtitle:"Hypertrophy & diet", url:YT+"RenaissancePeriodization/videos", accentColor:"#FF6259", iconType:"chart", brief:["Dr. Mike Israetel on hypertrophy and dieting","Set, rep and volume guidance","Opens the channel's videos"] },
+    { title:"Alan Thrall", subtitle:"Barbell technique", url:YT+"AlanThrall/videos", accentColor:"#B9B4AA", iconType:"chart", brief:["Clear barbell technique tutorials","Squat, deadlift and press fundamentals","Opens the channel's videos"] },
+    { title:"Stronger By Science", subtitle:"Research, made usable", url:"https://www.strongerbyscience.com", accentColor:"#7F9FD6", iconType:"book", brief:["Research-based training articles","Free guides on hypertrophy and strength","Greg Nuckols and team"] },
+    { title:"Felu: Fit by cooking", subtitle:"High-protein meal prep", url:YT+"Felu/videos", accentColor:"#9BC27A", iconType:"chart", brief:["High-protein meal-prep recipes","Batch cooking with macros listed","Opens the channel's videos"] }
   ]}
 ];
+
+/* ---------- SNOW_CAMS — the snow-cam wall.
+   still: a public camera frame, re-fetched every minute
+   link:  resorts whose live players only work on their own site ---------- */
+const SNOW_CAMS = {
+  still:[
+    {t:"Banff Sunshine 1", s:"Still frame, refreshed each minute", page:"https://www.skibanff.com/conditions", src:"https://cameras.skibanff.com/dynamic/10s"},
+    {t:"Banff Sunshine 2", s:"Still frame, refreshed each minute", page:"https://www.skibanff.com/conditions", src:"https://cameras.skibanff.com/dynamic/14s"},
+    {t:"Lake Louise", s:"Still frame, refreshed each minute", page:"https://skibig3.com/snow-conditions/", src:"https://cams.skilouise.com/cam3sm.jpg"},
+    {t:"Mt. Norquay: Cascade", s:"Still frame, refreshed each minute", page:"https://skibig3.com/snow-conditions/", src:"https://banffnorquay.com/webcam-images/winter/CascadeCam/cascade_thumbnail.jpg"}
+  ],
+  link:[
+    {t:"Perfect North Slopes", s:"4 live cameras on the resort's page", u:"https://perfectnorth.com/snow-cams/"},
+    {t:"Snowshoe Mountain", s:"Live cameras on the resort's page", u:"https://www.snowshoemtn.com/media-room/web-cams"},
+    {t:"OnTheSnow", s:"Snow totals for any resort", u:"https://www.onthesnow.com"}
+  ]
+};
 
 /* ---------- EXERCISES — your kit: dumbbells, EZ bar, bench, cable pulley, stretch band.
    key: [ name, equipment, sets × reps, rest, one-line cue, [ fuller cues for Single Focus ] ] ---------- */
@@ -389,7 +440,7 @@ const EXERCISES = {
   calf:["Single-leg calf raise","DB","3 × 12–20","45s","Pause 2 seconds in the bottom stretch",["Ball of the foot on a step or plate","Lower into a full stretch and pause 2 seconds","Rise as high as possible","Hold a bell on the working side"]],
   crunch:["Kneeling cable crunch","Cable","3 × 12–15","60s","Curl the ribs to the pelvis, hips stay put",["Pulley high, kneel, hands by the temples","Round the spine, ribs toward pelvis","Hips do not sit back","Slow on the way up"]],
   legraise:["Bench lying leg raise","Bench","3 × 10–15","60s","Grip the bench, lift the hips at the top",["Lie on the bench and hold it behind your head","Raise the legs until the hips curl off the pad","Lower slowly without arching","Bend the knees to make it easier"]],
-  woodchop:["Cable woodchop","Cable","3 × 10 / side","45s","Rotate through the torso, arms long",["Pulley high, stand side-on","Pull down and across the body","Rotate through the trunk; pivot the back foot","Control the return"]],
+  woodchop:["Cable woodchop","Cable","3 × 10 / side","45s","Pulley low, lift up and across, arms long",["Pulley low, stand side-on","Lift up and across the body to shoulder height","Rotate through the trunk; pivot the back foot","Control the return"]],
   pallof:["Pallof press","Cable or band","3 × 10 / side","45s","Resist the twist, press straight out",["Stand side-on, handle at the sternum","Press straight out and hold 2 seconds","Do not let the cable rotate you","Bring it back in slowly"]],
   deadbug:["Dead bug","Bodyweight","3 × 8 / side","45s","Low back flat on the floor the whole time",["On your back, arms up, knees over hips","Lower the opposite arm and leg slowly","Low back stays pressed into the floor","Exhale as you reach"]],
   plank:["Plank","Bodyweight","3 × 30–60s","45s","Squeeze the glutes, push the floor away",["Elbows under shoulders","Body in one straight line","Squeeze glutes and quads","Stop when the hips sag"]],
@@ -408,17 +459,19 @@ const EXERCISES = {
 /* ---------- EXERCISE_VIDEOS — form clips for the training view.
    For each exercise the page first looks for a local file  ./videos/<key>.mp4  (e.g. ./videos/preacher.mp4),
    which plays instantly and loops. If that file is missing it embeds the YouTube ID below, muted and looping.
+   Every ID below was checked: the title and a still frame match the exercise, and the video is landscape.
    Replace an ID to swap a clip. ---------- */
 const EXERCISE_VIDEOS = {
-  deadbug:"jbWmbhElf3Q", pushup:"WDIpL0pjun0", ezrow:"H260SUUyJBM", openbook:"EHZJns1bXPM", legraise:"UNBnX_Eply4",
-  csrow:"tZUYS7X50so", cgpress:"eebXpmPGy2Y", incline:"6tW4LUaOxlE", woodchop:"Gwcf4TOj1hc", pullthrough:"pv8e6OSyETE",
-  calf:"5hkhz_nMuws", fly:"bgC53-J-6gA", cablelat:"Z5FA9aq3L6A", upright:"Na9OlsqQ5Zs", cablerow:"NYok5zjbDcw",
-  skull:"eluOhtYkm-0", pushdown:"LXkCrxn3caQ", reverse:"XmLcuGfGPAg", rdl:"xAL7lHwj30E", goblet:"meJSJEG_sT0",
-  cablefly:"w_72ByD4-rM", preacher:"sxA__DoLsgo", latstretch:"xwjFKhvkDIk", latpull:"83i7atJe65c", ezcurl:"-gSM-kqNlUw",
-  sapull:"G9uNaXGTJ4w", facepull:"toHfpKStJ48", pallof:"HXrLaqNIkTs", ohext:"1u18yJELsh0", dislocate:"hmIgcZgNPVk",
-  inccurl:"XVQBeug_9LU", couch:"p24DLakBhYM", ohp:"TsduLWuhlFM", fig4:"NURGHgR7PDw", row1:"ZRSGpBUVcNw",
-  pullapart:"eZwnwWMkEL4", hipthrust:"004M9Rpvchk", hammer:"P5sXHLmXmBM", pushpress:"sElIkjcfyNY", plank:"mwlp75MS6Rg",
-  crunch:"ToJeyhydUxU", reardelt:"iCbVhDNpG-Y", bss:"Fmjj7wFJWRE", dbbench:"O7ECGhZj_Hc", lat:"XPPfnSEATJA"
+  dbbench:"O7ECGhZj_Hc", incline:"6tW4LUaOxlE", fly:"Nhvz9EzdJ4U", cablefly:"t2C-xkBrLZM", cgpress:"7Zw_xIgPyQQ",
+  pushup:"WDIpL0pjun0", row1:"DMo3HJoawrU", latpull:"YjD0G__5oSQ", csrow:"sr-diM6GeUs", ezrow:"k5K5hBbh5GU",
+  sapull:"pp_n3XTFEOQ", facepull:"a0mnecMGlTM", ohp:"poD_-zaG9hk", lat:"XPPfnSEATJA", cablelat:"zpbm-xRHB6k",
+  reardelt:"iCbVhDNpG-Y", upright:"jj6b0mbdAi4", pullapart:"smSSXITNpCI", ezcurl:"mANRmIqemHY", inccurl:"FM7725AeXPA",
+  hammer:"P5sXHLmXmBM", skull:"l3rHYPtMUo8", pushdown:"LXkCrxn3caQ", ohext:"Jp9RR9glHX4", goblet:"nfX7IFK9UNI",
+  rdl:"xAL7lHwj30E", bss:"vgn7bSXkgkA", hipthrust:"Q2PMzlxGRFU", pullthrough:"YJgLYPw7TKw", calf:"gUEffJQ2IdU",
+  crunch:"ToJeyhydUxU", legraise:"OKS-clRiXAI", woodchop:"mvvu8imyMFs", pallof:"nFspBRHke4w", deadbug:"xtTIb6dC-vI",
+  plank:"3QZlgJ40LfU", dislocate:"Duv09Vr527g", latstretch:"fqsNfB_Pynw", hamstring:"Kl9t9hlenI8", couch:"QiKl5UoiG5c",
+  fig4:"2VE_NLcNMvQ", openbook:"TjAuwGwb7BU", preacher:"I7PoPjFF2Ww", reverse:"f7FOpwcB-Rg", cablerow:"RHZsNHbN8gk",
+  pushpress:"ZUpujXKd5sU"
 };
 
 /* ---------- GYM_SESSIONS — six moves each. A move is a key, or [key, "sets × reps"] to override. ---------- */
@@ -438,12 +491,9 @@ const GYM_WEEK = ["stretch","upper","legs","armfocus","stretch","balcony","shoul
 
 /* ---------- REF_SHEETS — opened by "ref:<id>" tiles. Items are [label, text] or {t, s, u} links. ---------- */
 const REF_SHEETS = {
-  snowcams:{t:"Snow cams",d:"Each link opens that resort's live camera page.",sec:[
-    {h:"Cameras",items:[{t:"Perfect North Slopes",s:"Lawrenceburg, Indiana",u:"https://perfectnorth.com/snow-cams/"},{t:"Snowshoe Mountain",s:"West Virginia",u:"https://www.snowshoemtn.com/media-room/web-cams"},{t:"Banff: SkiBig3",s:"Sunshine · Lake Louise · Norquay",u:"https://skibig3.com/snow-conditions/"}]},
-    {h:"Reports",items:[{t:"OnTheSnow",s:"Snow totals for any resort",u:"https://www.onthesnow.com"}]}]},
   thesis:{t:"Transit Center Thesis",d:"M.Arch thesis, ARC 749. Redevelopment of the downtown Lextran transit center and its parking garage.",sec:[
     {h:"The brief",items:[["Site","Downtown Lextran transit center, Lexington"],["Now","Research book in InDesign"],["Spring","Design semester"],["Must have","A clear site, a clear problem, a defined building type"]]},
-    {h:"Look things up",items:[{t:"Lextran",s:"Routes, ridership, system map",u:"https://www.lextran.com"},{t:"ArchDaily: transit centers",s:"Precedent search",u:"https://www.archdaily.com/search/all?q=transit%20center"},{t:"The B1M: stations",s:"How transit hubs get built",u:"https://www.youtube.com/results?search_query=The+B1M+station"},{t:"UK Libraries",s:"Books and journals",u:"https://libraries.uky.edu"}]}]},
+    {h:"Look things up",items:[{t:"Lextran",s:"Routes, ridership, system map",u:"https://www.lextran.com"},{t:"ArchDaily: transit centers",s:"Precedent search",u:"https://www.archdaily.com/search/all?q=transit%20center"},{t:"The B1M: stations",s:"How transit hubs get built",u:"https://www.youtube.com/@TheB1M/videos"},{t:"UK Libraries",s:"Books and journals",u:"https://libraries.uky.edu"}]}]},
   db:{t:"Denham-Blythe Standards",d:"This sheet is empty on purpose. Nothing below is the office's real standard. Send Claude the real ones, or edit REF_SHEETS.db in the file.",sec:[
     {h:"To fill in",items:[["Title block","—"],["Sheet numbering","—"],["View naming","—"],["Line weights","—"],["Text & dimension styles","—"],["Worksets","—"],["File naming","—"]]},
     {h:"Docs",items:[{t:"Revit Help",s:"Autodesk",u:"https://help.autodesk.com"},{t:"Revit API Docs",s:"For pyRevit scripts",u:"https://www.revitapidocs.com"}]}]},
@@ -459,7 +509,7 @@ const REF_SHEETS = {
 };
 
 {
-/* ---------- icons ---------- */
+/* ---------- small icons (artwork-style picker and placeholders) ---------- */
 const I = {
   film:'<rect x="30" y="44" width="140" height="112" rx="16"/><path d="M30 80h140M30 120h140M66 44v36M100 44v36M134 44v36M66 120v36M100 120v36M134 120v36" stroke-width="8"/>',
   play:'<rect x="24" y="44" width="152" height="112" rx="32"/><path d="M86 74l42 26-42 26z" fill="currentColor"/>',
@@ -467,209 +517,326 @@ const I = {
   globe:'<circle cx="100" cy="100" r="72"/><path d="M28 100h144M100 28c-32 34-32 110 0 144M100 28c32 34 32 110 0 144" stroke-width="8"/>',
   plus:'<path d="M100 48v104M48 100h104" stroke-width="14"/>',
   ball:'<circle cx="100" cy="100" r="72"/><path d="M100 28v144M30 82c40 14 100 14 140 0M30 118c40-14 100-14 140 0" stroke-width="8"/>',
-  mountain:'<path d="M14 168l60-96 30 46 22-30 60 80z"/><path d="M60 94l14-22 14 22-14 10z" fill="currentColor"/>',
-  car:'<path d="M26 126l14-40c4-10 12-16 24-16h72c12 0 20 6 24 16l14 40v26H26z"/><path d="M40 108h120" stroke-width="8"/><circle cx="62" cy="152" r="10" fill="currentColor"/><circle cx="138" cy="152" r="10" fill="currentColor"/>',
-  radar:'<circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="42" stroke-width="8"/><path d="M100 100L150 50"/><circle cx="132" cy="122" r="8" fill="currentColor"/>',
+  mountain:'<path d="M14 168l60-96 30 46 22-30 60 80z"/>',
+  car:'<path d="M26 126l14-40c4-10 12-16 24-16h72c12 0 20 6 24 16l14 40v26H26z"/><path d="M40 108h120" stroke-width="8"/>',
+  radar:'<circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="42" stroke-width="8"/><path d="M100 100L150 50"/>',
+  sun:'<circle cx="100" cy="100" r="34"/><path d="M100 22v24M100 154v24M22 100h24M154 100h24M45 45l17 17M138 138l17 17M155 45l-17 17M62 138l-17 17"/>',
   mic:'<rect x="74" y="24" width="52" height="92" rx="26"/><path d="M48 98c0 30 24 52 52 52s52-22 52-52M100 150v26M72 176h56"/>',
   plan:'<rect x="28" y="28" width="144" height="144" rx="6"/><path d="M28 100h72v72M100 100V62h72M132 100v72" stroke-width="8"/>',
+  laser:'<rect x="30" y="30" width="140" height="70" rx="12"/><path d="M100 100v40" stroke-width="6"/><path d="M40 162h120" stroke-width="8"/>',
   column:'<path d="M36 42h128M36 168h128"/><path d="M62 58v94M88 58v94M112 58v94M138 58v94" stroke-width="8"/>',
   book:'<path d="M100 52c-24-14-50-16-74-10v116c24-6 50-4 74 10c24-14 50-16 74-10V42c-24-6-50-4-74 10z"/><path d="M100 52v116" stroke-width="8"/>',
   city:'<path d="M20 176h160M34 176V92h36v84M70 176V48h46v128M116 176v-72h44v72"/>',
   printer:'<rect x="34" y="28" width="132" height="144" rx="14"/><path d="M34 64h132" stroke-width="8"/><path d="M84 142h32l-6-30H90z" fill="currentColor"/>',
-  laser:'<rect x="30" y="30" width="140" height="70" rx="12"/><path d="M100 100v40" stroke-width="6"/><path d="M40 162h120" stroke-width="8"/>',
   table:'<path d="M18 76h164" stroke-width="16"/><path d="M40 86l-10 82M160 86l10 82"/>',
   joint:'<rect x="22" y="78" width="82" height="44" rx="4"/><rect x="96" y="78" width="82" height="44" rx="4"/>',
   cube:'<path d="M100 24l70 38v76l-70 38-70-38V62z"/><path d="M30 62l70 38 70-38M100 100v76" stroke-width="8"/>',
   node:'<circle cx="46" cy="58" r="18"/><circle cx="154" cy="58" r="18"/><circle cx="100" cy="150" r="18"/><path d="M64 58h72M56 74l34 60M144 74l-34 60" stroke-width="8"/>',
   docs:'<path d="M50 24h70l32 32v120H50z"/><path d="M72 100h58M72 124h58M72 148h40" stroke-width="8"/>',
-  sun:'<circle cx="100" cy="100" r="34"/><path d="M100 22v24M100 154v24M22 100h24M154 100h24M45 45l17 17M138 138l17 17M155 45l-17 17M62 138l-17 17"/>',
   dumbbell:'<path d="M30 72v56M56 56v88M144 56v88M170 72v56" stroke-width="16"/><path d="M56 100h88" stroke-width="12"/>',
-  ezbar:'<path d="M14 100h34l13-14 15 28 24-28 24 28 15-28 13 14h34"/><path d="M30 66v68M170 66v68" stroke-width="14"/>',
-  cable:'<path d="M40 20v160M40 30h92"/><circle cx="142" cy="40" r="14" stroke-width="8"/><path d="M150 52l-38 98" stroke-width="6"/><path d="M96 150h34l-6 20h-22z" fill="currentColor"/>',
-  chest:'<path d="M24 70c24-18 52-18 76 0c24-18 52-18 76 0v34c-20 30-56 32-76 14c-20 18-56 16-76-14z"/><path d="M100 70v48" stroke-width="8"/>',
-  back:'<path d="M100 22v156" stroke-width="8"/><path d="M100 50c-30-6-56 4-66 30c-8 22 2 52 26 70M100 50c30-6 56 4 66 30c8 22-2 52-26 70"/>',
-  shoulder:'<circle cx="100" cy="56" r="22"/><path d="M30 150c0-40 24-66 70-66s70 26 70 66"/>',
-  leg:'<path d="M78 20v62c0 22-12 38-12 58v38h44M122 20v58c0 24 12 40 12 62v38"/>',
-  core:'<rect x="60" y="24" width="80" height="152" rx="30"/><path d="M100 36v128M66 72h68M66 106h68M70 140h60" stroke-width="8"/>',
   stretch:'<circle cx="70" cy="40" r="14" stroke-width="9"/><path d="M70 56l10 50 50 24M80 106l-40 60M130 130l36-58"/>',
-  meal:'<circle cx="100" cy="106" r="58"/><circle cx="100" cy="106" r="28" stroke-width="7"/>',
   chart:'<path d="M28 172h144M28 172V28" stroke-width="8"/><path d="M50 140l36-40 28 22 46-60"/>'
 };
-const svg = (k, cls) => `<svg class="${cls||""}" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.globe}</svg>`;
+const svg = k => '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.globe)+'</svg>';
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h||"").trim()); if(!m) return "200,200,210"; const n = parseInt(m[1],16); return `${n>>16&255},${n>>8&255},${n&255}`; };
+const rgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h||"").trim()); if(!m) return "200,200,210"; const n = parseInt(m[1],16); return (n>>16&255)+","+(n>>8&255)+","+(n&255); };
 const $ = id => document.getElementById(id);
 const host = u => { try { return new URL(u).host.replace(/^www\./,""); } catch(e) { return ""; } };
 
+/* ---------- generated artwork: one line drawing per tile, seeded by its title ---------- */
+function rng(seed){ let h = 2166136261; for (let i=0;i<seed.length;i++){ h ^= seed.charCodeAt(i); h = Math.imul(h,16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t^t>>>15, t|1); t ^= t + Math.imul(t^t>>>7, t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+const ART_FOR = {film:"word",play:"word",tv:"word",ball:"court",mountain:"ridges",car:"road",radar:"rings",sun:"sunarc",mic:"wave",plan:"plan",laser:"plan",column:"columns",book:"books",
+  city:"skyline",printer:"layers",table:"grain",joint:"grain",cube:"cube",node:"nodes",docs:"doc",dumbbell:"plates",stretch:"pulse",chart:"bars",globe:"grid",plus:"grid"};
+function drawArt(kind, seed, c, w, h, extra){
+  const r = rng(seed), k = h/200, n = v => Math.round(v*10)/10; let o = "";
+  const B = v => Math.min(1, Math.round(v*135)/100);
+  const L = (d,op,sw) => { o += '<path d="'+d+'" fill="none" stroke="rgb('+c+')" stroke-opacity="'+B(op)+'" stroke-width="'+n((sw||2)*k)+'" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  const F = (d,op) => { o += '<path d="'+d+'" fill="rgb('+c+')" fill-opacity="'+B(op)+'"/>'; };
+  const C = (x,y,rad,op,fill,sw) => { o += '<circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+n(rad)+'" '+(fill?'fill="rgb('+c+')" fill-opacity="'+B(op)+'"':'fill="none" stroke="rgb('+c+')" stroke-opacity="'+B(op)+'" stroke-width="'+n((sw||2)*k)+'"')+'/>'; };
+  const R = (x,y,ww,hh,op,fill,sw,rx) => { o += '<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(ww)+'" height="'+n(hh)+'" rx="'+n((rx||0)*k)+'" '+(fill?'fill="rgb('+c+')" fill-opacity="'+B(op)+'"':'fill="none" stroke="rgb('+c+')" stroke-opacity="'+B(op)+'" stroke-width="'+n((sw||2)*k)+'"')+'/>'; };
+  if (kind === "ridges") { C(w*.8,h*.24,h*.085,.55,1);
+    for (let i=0;i<4;i++){ let d = "M0,"+h; for (let j=0;j<=10;j++) d += " L"+n(w*j/10)+","+n(h*(.36+.12*i)+(r()-.5)*h*.22*(1-.16*i)); F(d+" L"+w+","+h+" Z", .13+.09*i); } }
+  else if (kind === "court") { const x=w*.3,y=h*.07,W=w*.66,H=h*.86; R(x,y,W,H,.5,0,2,4); L("M"+n(x+W/2)+","+y+" v"+H,.5); C(x+W/2,y+H/2,H*.2,.5); C(x+W/2,y+H/2,H*.035,.7,1);
+    [0,1].forEach(s=>{ const kx = s? x+W-W*.2 : x; R(kx,y+H*.3,W*.2,H*.4,.5); C(s? x+W-W*.2 : x+W*.2, y+H/2, H*.2, .35); C(s? x+W-W*.05 : x+W*.05, y+H/2, H*.045, .7); L("M"+n(s? x+W : x)+","+n(y+H*.06)+" h"+n((s?-1:1)*W*.12)+" a"+n(H*.42)+","+n(H*.44)+" 0 0 "+(s?0:1)+" 0,"+n(H*.88)+" h"+n((s?1:-1)*W*.12),.35); }); }
+  else if (kind === "rings") { const cx=w*.72, cy=h*.46, Rr=h*.62; for (let i=1;i<=5;i++) C(cx,cy,Rr*i/5,.55-.08*i); L("M"+n(cx-Rr)+","+cy+" h"+n(Rr*2)+" M"+cx+","+n(cy-Rr)+" v"+n(Rr*2),.18,1);
+    const a = -0.9 - r()*.8, b = a+.7; F("M"+cx+","+cy+" L"+n(cx+Rr*Math.cos(a))+","+n(cy+Rr*Math.sin(a))+" A"+Rr+","+Rr+" 0 0 1 "+n(cx+Rr*Math.cos(b))+","+n(cy+Rr*Math.sin(b))+" Z",.2);
+    for (let i=0;i<5;i++){ const t=r()*6.28, q=Rr*(.25+r()*.65); C(cx+q*Math.cos(t),cy+q*Math.sin(t),h*.016,.85,1); } }
+  else if (kind === "sunarc") { const cx=w*.74, cy=h*.42; C(cx,cy,h*.13,.5,1); for (let i=1;i<=4;i++) C(cx,cy,h*(.13+.11*i),.42-.08*i);
+    for (let i=0;i<4;i++){ const y=h*(.2+.17*i)+r()*h*.05; L("M0,"+n(y)+" C"+n(w*.25)+","+n(y-h*.12)+" "+n(w*.45)+","+n(y+h*.12)+" "+n(w*.6)+","+n(y),.2,1.5); } }
+  else if (kind === "road") { const hy=h*.44, vx=w*(.6+r()*.12); let d="M0,"+hy; for (let j=0;j<=8;j++) d+=" L"+n(w*j/8)+","+n(hy-h*(.06+r()*.2)); F(d+" L"+w+","+hy+" Z",.16);
+    L("M0,"+hy+" H"+w,.4,1.5); F("M"+vx+","+hy+" L"+n(w*.22)+","+h+" L"+n(w*1.05)+","+h+" Z",.1); L("M"+vx+","+hy+" L"+n(w*.22)+","+h+" M"+vx+","+hy+" L"+n(w*1.05)+","+h,.5);
+    o += '<path d="M'+vx+','+hy+' L'+n(w*.64)+','+h+'" stroke="rgb('+c+')" stroke-opacity=".8" stroke-width="'+n(3*k)+'" stroke-dasharray="'+n(10*k)+' '+n(12*k)+'" fill="none"/>'; C(w*.86,h*.16,h*.06,.5,1); }
+  else if (kind === "plan") { const x=w*.34,y=h*.14,W=w*.6,H=h*.56, px=x+W*(.34+r()*.22), py=y+H*(.42+r()*.18); R(x,y,W,H,.7,0,4);
+    L("M"+n(px)+","+y+" V"+n(py)+" M"+x+","+n(py)+" H"+n(px-H*.22)+" M"+n(px)+","+n(py+H*.24)+" V"+n(y+H)+" M"+n(px)+","+n(py)+" H"+n(x+W*.82),.7,3);
+    L("M"+n(px-H*.22)+","+n(py)+" a"+n(H*.22)+","+n(H*.22)+" 0 0 1 "+n(H*.22)+","+n(H*.22),.45,1.5); L("M"+n(x+W*.82)+","+n(py)+" a"+n(W*.18)+","+n(W*.18)+" 0 0 0 "+n(W*.18)+","+n(-W*.18),.45,1.5);
+    for (let i=0;i<6;i++) L("M"+n(x+W*.06+i*W*.035)+","+n(y+H*.08)+" v"+n(H*.2),.35,1.5);
+    L("M"+x+","+n(y-h*.06)+" H"+n(x+W)+" M"+x+","+n(y-h*.085)+" v"+n(h*.05)+" M"+n(px)+","+n(y-h*.085)+" v"+n(h*.05)+" M"+n(x+W)+","+n(y-h*.085)+" v"+n(h*.05),.35,1.2); }
+  else if (kind === "columns") { const x0=w*.36, x1=w*.95, by=h*.7, ty=h*.26, cols=6; L("M"+n(x0-w*.02)+","+ty+" H"+n(x1+w*.02)+" M"+n(x0-w*.02)+","+n(ty-h*.04)+" H"+n(x1+w*.02)+" M"+n(x0-w*.02)+","+n(ty-h*.04)+" L"+n((x0+x1)/2)+","+n(h*.05)+" L"+n(x1+w*.02)+","+n(ty-h*.04),.6);
+    for (let i=0;i<cols;i++){ const x = x0 + (x1-x0)*i/(cols-1); L("M"+n(x-w*.012)+","+ty+" V"+by+" M"+n(x+w*.012)+","+ty+" V"+by,.6,1.6); L("M"+n(x-w*.02)+","+by+" h"+n(w*.04),.6); }
+    for (let i=1;i<=3;i++) L("M"+n(x0-w*.02*(i+1))+","+n(by+h*.035*i)+" H"+n(x1+w*.02*(i+1)),.4-.08*i,1.5); }
+  else if (kind === "books") { const sy=h*.68; let x=w*.34; L("M"+n(w*.3)+","+sy+" H"+w,.6,2.5); while (x < w*.97){ const bw=(9+r()*16)*k, bh=h*(.24+r()*.34), tilt = r()>.86;
+      if (tilt) L("M"+n(x)+","+sy+" l"+n(bh*.28)+","+n(-bh)+" l"+n(bw)+","+n(bw*.28)+" l"+n(-bh*.28)+","+n(bh)+" z",.5,1.5); else { R(x,sy-bh,bw,bh,r()>.6?.22:.55,r()>.6,1.5); if (bw>16*k) L("M"+n(x+bw*.25)+","+n(sy-bh*.8)+" h"+n(bw*.5),.5,1.2); }
+      x += bw + (tilt? bh*.3 : 3*k); } }
+  else if (kind === "skyline") { const by=h*.72; let x=w*.32; L("M"+n(w*.26)+","+by+" H"+w,.6,2.5); while (x < w*.95){ const bw=(22+r()*30)*k, bh=h*(.14+r()*.5); R(x,by-bh,bw,bh,.55,0,1.6);
+      for (let yy=by-bh+8*k; yy<by-6*k; yy+=10*k) L("M"+n(x+bw*.2)+","+n(yy)+" h"+n(bw*.6),.22,1.2); x += bw + (2+r()*8)*k; }
+    L("M"+n(w*.3)+","+n(by+h*.06)+" Q"+n(w*.62)+","+n(by-h*.03)+" "+n(w*.98)+","+n(by+h*.06),.4,1.5); }
+  else if (kind === "wave") { const cnt=36, x0=w*.34, x1=w*.96, ph=r()*6; for (let i=0;i<cnt;i++){ const x=x0+(x1-x0)*i/(cnt-1), a=h*.3*Math.abs(Math.sin(i*.42+ph))*(.35+.65*r())+h*.02; L("M"+n(x)+","+n(h*.4-a)+" V"+n(h*.4+a),.3+.4*r(),3.2); } }
+  else if (kind === "layers") { const cx=w*.7, ph=r()*3; for (let y=h*.08, i=0; y<h*.68; y+=5*k, i++){ const t=(y-h*.08)/(h*.6), half=w*.17*(.5+.42*Math.sin(t*3.3+ph)+.1*Math.sin(t*9)); L("M"+n(cx-half)+","+n(y)+" H"+n(cx+half),.28+.4*t,1.6); }
+    L("M"+n(w*.42)+","+n(h*.7)+" H"+n(w*.98),.6,2.5); }
+  else if (kind === "grain") { const kx=w*(.62+r()*.2), ky=h*(.28+r()*.14); for (let i=1;i<=4;i++) o += '<ellipse cx="'+n(kx)+'" cy="'+n(ky)+'" rx="'+n(h*.05*i)+'" ry="'+n(h*.028*i)+'" fill="none" stroke="rgb('+c+')" stroke-opacity="'+(.6-.1*i)+'" stroke-width="'+n(1.5*k)+'"/>';
+    for (let i=0;i<10;i++){ const y=h*(.04+.075*i), a=h*(.03+.05*r()), bend = Math.max(0, h*.16 - Math.abs(y-ky))*((y<ky)?-1:1); L("M"+n(w*.28)+","+n(y)+" C"+n(w*.45)+","+n(y-a)+" "+n(kx-w*.1)+","+n(y+bend)+" "+n(kx)+","+n(y+bend*1.2)+" S"+n(w*.92)+","+n(y+a)+" "+w+","+n(y),.3,1.4); } }
+  else if (kind === "cube") { const cube=(cx,cy,s,op)=>{ const dx=s*.866, dy=s*.5; L("M"+n(cx)+","+n(cy-s)+" l"+n(dx)+","+n(dy)+" v"+n(s)+" l"+n(-dx)+","+n(dy)+" l"+n(-dx)+","+n(-dy)+" v"+n(-s)+" z M"+n(cx-dx)+","+n(cy-dy)+" l"+n(dx)+","+n(dy)+" l"+n(dx)+","+n(-dy)+" M"+n(cx)+","+n(cy)+" v"+n(s),op,1.8); };
+    cube(w*.72,h*.38,h*.3,.65); cube(w*.72-h*.3*.866,h*.38+h*.45,h*.3,.3); cube(w*.72+h*.3*.866,h*.38+h*.45,h*.3,.3); cube(w*.72,h*.38,h*.15,.35); }
+  else if (kind === "nodes") { const P=[[.36,.14],[.38,.48],[.6,.22],[.62,.56],[.82,.34]].map(p=>[w*p[0]+(r()-.5)*w*.03, h*p[1]+(r()-.5)*h*.06]), bw=w*.14, bh=h*.17;
+    [[0,2],[1,2],[1,3],[2,4],[3,4]].forEach(e=>{ const a=P[e[0]], b=P[e[1]], ax=a[0]+bw, ay=a[1]+bh*.5, bx=b[0], by=b[1]+bh*.5; L("M"+n(ax)+","+n(ay)+" C"+n(ax+w*.06)+","+n(ay)+" "+n(bx-w*.06)+","+n(by)+" "+n(bx)+","+n(by),.5,1.6); C(ax,ay,2.6*k,.9,1); C(bx,by,2.6*k,.9,1); });
+    P.forEach(p=>{ R(p[0],p[1],bw,bh,.14,1,0,5); R(p[0],p[1],bw,bh,.6,0,1.6,5); L("M"+n(p[0]+bw*.18)+","+n(p[1]+bh*.36)+" h"+n(bw*.5),.5,1.4); }); }
+  else if (kind === "doc") { const x=w*.42,y=h*.06,W=w*.5,H=h*.66; R(x,y,W,H,.6,0,2); R(x+W*.05,y+H*.07,W*.9,H*.86,.3,0,1.2); R(x+W*.58,y+H*.72,W*.37,H*.21,.55,0,1.6); L("M"+n(x+W*.58)+","+n(y+H*.8)+" h"+n(W*.37)+" M"+n(x+W*.58)+","+n(y+H*.87)+" h"+n(W*.37)+" M"+n(x+W*.78)+","+n(y+H*.8)+" v"+n(H*.13),.4,1.2);
+    R(x+W*.12,y+H*.16,W*.34,H*.34,.5,0,2.2); L("M"+n(x+W*.12)+","+n(y+H*.34)+" h"+n(W*.2)+" M"+n(x+W*.32)+","+n(y+H*.16)+" v"+n(H*.2),.5,1.6); for (let i=0;i<5;i++) L("M"+n(x+W*.54)+","+n(y+H*(.18+.08*i))+" h"+n(W*(.2+.18*r())),.35,1.4); }
+  else if (kind === "plates") { const cx=w*.72, cy=h*.4, Rr=h*.33; L("M"+n(w*.3)+","+cy+" H"+w,.55,5); [1,.78,.3].forEach((s,i)=>C(cx,cy,Rr*s,.6-.12*i,0,i?1.6:3)); C(cx,cy,Rr*.3,.18,1);
+    for (let i=0;i<24;i++){ const a=i*Math.PI/12, r0=Rr*.84, r1=Rr*(i%6?.9:.95); L("M"+n(cx+r0*Math.cos(a))+","+n(cy+r0*Math.sin(a))+" L"+n(cx+r1*Math.cos(a))+","+n(cy+r1*Math.sin(a)),.4,1.3); }
+    R(w*.42,cy-h*.13,w*.022,h*.26,.4,1,0,2); R(w*.455,cy-h*.09,w*.016,h*.18,.3,1,0,2); }
+  else if (kind === "pulse") { for (let i=0;i<4;i++){ const y=h*(.2+.12*i), a=h*(.07+.05*r()), ph=r()*6; let d=""; for (let j=0;j<=40;j++){ const x=w*.26+(w*.76)*j/40; d += (j?" L":"M")+n(x)+","+n(y+a*Math.sin(j*.38+ph)*(j/40)); } L(d,.6-.1*i,2); } }
+  else if (kind === "bars") { const x0=w*.42, by=h*.68, cnt=8, bw=w*.045; let d=""; for (let i=0;i<cnt;i++){ const bh=h*(.12+.055*i+r()*.1), x=x0+i*(bw+w*.02); R(x,by-bh,bw,bh,.2+.04*i,1,0,3); d += (i?" L":"M")+n(x+bw/2)+","+n(by-bh-h*.06); C(x+bw/2,by-bh-h*.06,2.6*k,.9,1); }
+    L(d,.7,2); L("M"+n(w*.38)+","+by+" H"+n(w*.98),.5,2); }
+  else if (kind === "reps") { const rows = extra || []; const x0=w*.42, y0=h*.07, rh=h*.6/Math.max(1,rows.length);
+    rows.forEach((m,j)=>{ const sets=parseInt(m.sets)||3, reps=parseInt((m.sets.split("×")[1]||"10").replace(/[^0-9–-]/g,"").split(/[–-]/).pop())||10, bw=Math.min(w*.12, w*.0075*reps), y=y0+j*rh;
+      C(x0-w*.03,y+rh*.36,2.4*k,.8,1); for (let i=0;i<sets;i++) R(x0+i*(bw+w*.012),y+rh*.14,bw,rh*.46,.22+.13*i,1,0,3); }); L("M"+n(x0-w*.03)+","+n(y0)+" V"+n(y0+rows.length*rh-rh*.3),.3,1.2); }
+  else if (kind === "posters") { const cols=6, rows=3, gw=w*.62/cols, gh=h*.9/rows; for (let j=0;j<rows;j++) for (let i=0;i<cols;i++){ const x=w*.36+i*gw+(j%2?gw*.3:0), y=h*.03+j*gh; R(x,y,gw*.86,gh*.86,.05+r()*.26,1,0,7); } }
+  else { for (let y=h*.1; y<h*.74; y+=16*k) for (let x=w*.36; x<w*.98; x+=16*k) C(x,y,1.5*k,.2+.5*r(),1); }
+  return o;
+}
+function artSvg(t, w, h, kindOverride, big){
+  let kind = kindOverride || t.art || ART_FOR[t.iconType] || "grid", extra = null;
+  if (/^gym:/.test(t.url||"") && GYM_SESSIONS[sessionKey(t.url)]) { kind = "reps"; extra = moves(sessionKey(t.url)); }
+  const body = drawArt(kind, t.title||"", rgb(t.accentColor), w, h, extra);
+  return '<svg class="art" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">'+(big ? '<g transform="translate(96,64) scale(.86)">'+body+'</g>' : body)+'</svg>';
+}
+const artKind = t => t.art || ART_FOR[t.iconType] || "grid";
+
 /* ---------- config ---------- */
-const KEY = "bqhome.config.v2";
+const KEY = "bqhome.config.v3";
 const clone = o => JSON.parse(JSON.stringify(o));
 let CFG = clone(LAUNCHER_CONFIG);
 try { const s = localStorage.getItem(KEY); if (s) { const p = JSON.parse(s); if (Array.isArray(p) && p.length) CFG = p; } } catch(e) {}
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(CFG)); return true; } catch(e) { return false; } }
+const store = { get(k,d){ try { const v = localStorage.getItem(k); return v==null?d:v; } catch(e) { return d; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+
+/* ---------- fit the 1920x1080 stage to whatever screen this is ---------- */
+function fit(){ const s = Math.min(window.innerWidth/1920, window.innerHeight/1080); $("app").style.transform = "translate("+((window.innerWidth-1920*s)/2)+"px,"+((window.innerHeight-1080*s)/2)+"px) scale("+s+")"; }
+window.addEventListener("resize", fit); fit();
 
 /* ---------- gym helpers ---------- */
 function sessionKey(url){ const k = url.slice(4); return k === "today" ? GYM_WEEK[new Date().getDay()] : k; }
-function moves(key){ const s = GYM_SESSIONS[key]; if (!s) return []; return s.list.map(m=>{ const k = Array.isArray(m)?m[0]:m, e = EXERCISES[k]; if (!e) return null; return {k, n:e[0], eq:e[1], sets:Array.isArray(m)?m[1]:e[2], rest:e[3], cue:e[4], more:e[5]||[]}; }).filter(Boolean); }
-const equip = ms => [...new Set(ms.flatMap(m=>m.eq.split(/ \+ | or /)).map(x=>x==="DB"?"Dumbbells":x.charAt(0).toUpperCase()+x.slice(1)))].join(" · ");
+function moves(key){ const s = GYM_SESSIONS[key]; if (!s) return []; return s.list.map(m=>{ const k = Array.isArray(m)?m[0]:m, e = EXERCISES[k]; if (!e) return null; return {k:k, n:e[0], eq:e[1], sets:Array.isArray(m)?m[1]:e[2], rest:e[3], cue:e[4], more:e[5]||[]}; }).filter(Boolean); }
+const equip = ms => { const out = []; ms.forEach(m=>m.eq.split(/ \+ | or /).forEach(x=>{ const v = x==="DB"?"Dumbbells":x.charAt(0).toUpperCase()+x.slice(1); if (out.indexOf(v)<0) out.push(v); })); return out.join(" · "); };
 const setCount = ms => ms.reduce((a,m)=>a+(parseInt(m.sets)||0),0);
 
-/* ---------- live: UK men's basketball from ESPN's public scoreboard ---------- */
+/* ---------- live: UK men's basketball from ESPN's public schedule feed ---------- */
 const LIVE = {};
 function loadUK(){
   if (LIVE.uk) return; LIVE.uk = {state:"loading"};
+  const done = () => { if (last_ && document.body.contains(last_) && tileOf(last_).live === "uk" && document.activeElement === last_) onCard(last_, true); };
   fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule").then(r=>r.json()).then(d=>{
     const ev = (d.events||[]).map(e=>{ const c = (e.competitions||[])[0]||{}; return {date:new Date(e.date), name:e.shortName||e.name||"", done:!!(((c.status||{}).type||{}).completed), comp:c.competitors||[]}; }).sort((a,b)=>a.date-b.date);
-    const last = ev.filter(e=>e.done).pop(), next = ev.find(e=>!e.done);
-    const lines = [];
-    if (last) { const sc = last.comp.map(c=>`${(c.team||{}).abbreviation||""} ${(c.score||{}).displayValue||""}`.trim()).join(", "); const uk = last.comp.find(c=>(c.team||{}).abbreviation==="UK"); lines.push(`Last game: ${sc}${uk&&uk.winner!=null?(uk.winner?" · Win":" · Loss"):""}`); }
-    if (next) lines.push(`Next: ${next.name} · ${next.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}, ${next.date.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}`);
-    const rec = (((d.team||{}).recordSummary)||""); lines.push(rec ? `Men's basketball record: ${rec}` : "Men's basketball · scores from ESPN");
-    LIVE.uk = {state:"ok", lines};
-    if (last_ && tileOf(last_).live === "uk" && document.activeElement === last_) onCard(last_, true);
-  }).catch(()=>{ LIVE.uk = {state:"fail"}; if (last_ && tileOf(last_).live === "uk" && document.activeElement === last_) onCard(last_, true); });
+    const last = ev.filter(e=>e.done).pop(), next = ev.filter(e=>!e.done)[0], lines = [];
+    if (last) { const sc = last.comp.map(c=>(((c.team||{}).abbreviation||"")+" "+((c.score||{}).displayValue||"")).trim()).join(", "); const uk = last.comp.filter(c=>(c.team||{}).abbreviation==="UK")[0]; lines.push("Last game: "+sc+(uk&&uk.winner!=null?(uk.winner?" · Win":" · Loss"):"")); }
+    if (next) lines.push("Next: "+next.name+" · "+next.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+", "+next.date.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}));
+    const rec = ((d.team||{}).recordSummary)||""; lines.push(rec ? "Men's basketball record: "+rec : "Men's basketball · scores from ESPN");
+    while (lines.length < 3) lines.push("Full schedules for every sport on ukathletics.com");
+    LIVE.uk = {state:"ok", lines:lines}; done();
+  }).catch(()=>{ LIVE.uk = {state:"fail"}; done(); });
 }
 
 /* ---------- briefs ---------- */
 function briefFor(t){
   if (t.live === "uk") { loadUK(); if (LIVE.uk.state === "ok") return LIVE.uk.lines; if (LIVE.uk.state === "fail") return ["Scores couldn't load right now","Open for the full schedule and results","Men's basketball, football and every other sport"]; }
-  if (/^gym:/.test(t.url||"")) { const k = sessionKey(t.url), ms = moves(k), s = GYM_SESSIONS[k]; if (!s) return [t.subtitle||""];
-    return [(t.url==="gym:today"?`Today: ${s.n} · `:"")+`${ms.length} moves · ${setCount(ms)} work sets`, equip(ms), ms.slice(0,3).map(m=>m.n).join(" · ")+" …"]; }
+  if (/^gym:/.test(t.url||"")) { const k = sessionKey(t.url), ms = moves(k), s = GYM_SESSIONS[k]; if (s) return [(t.url==="gym:today"?"Today: "+s.n+" · ":"")+ms.length+" moves · "+setCount(ms)+" work sets", "Uses: "+equip(ms), ms.slice(0,3).map(m=>m.n).join(" · ")+" …"]; }
   if (t.brief && t.brief.length) return t.brief.slice(0,3);
-  if (!t.url) return ["An empty slot","Press OK to give it a title and a web address","It saves on this TV"];
-  const b = [t.subtitle||""]; if (/youtube\.com\/results/.test(t.url)) b.push("Opens a YouTube search — pick any video"); else if (host(t.url)) b.push(host(t.url)); return b.filter(Boolean);
+  const b = [t.subtitle||""]; if (t.url && host(t.url)) b.push("Opens "+host(t.url)); return b.filter(Boolean);
 }
 function actionFor(t){
   if (t.action) return t.action; if (!t.url) return "Set this link";
-  if (/^gym:/.test(t.url)) return "Start session"; if (/^ref:/.test(t.url)) return "Open Reference Sheet";
-  if (/youtube\.com\/results/.test(t.url)) return "Search YouTube"; return "Open";
+  if (/^gym:/.test(t.url)) return "Start session"; if (/^ref:/.test(t.url)) return "Open Reference Sheet"; if (/^cams:/.test(t.url)) return "Open snow cams";
+  if (/youtube\.com\/@/.test(t.url)) return "Open channel"; return "Open";
 }
+const INTERNAL = /^(gym|ref|cams):/;
 
 /* ---------- render ---------- */
 let curRow = 0, last_ = null;
+const ROW_H = 303;
+function cardHtml(t, ri, ti){
+  const ext = t.url && !INTERNAL.test(t.url), word = !t.image && artKind(t) === "word", w = t.size==="hero" ? 520 : 340;
+  return '<a class="card nav'+(t.size==="hero"?" hero":"")+(word?" word":"")+(t.url?"":" empty")+'" tabindex="0" data-row="'+ri+'" data-tile="'+ti+'" style="--c:'+rgb(t.accentColor)+'"'+(ext?' href="'+esc(t.url)+'"':'')+'>'+
+    (t.image ? '<img class="art" alt="" src="'+esc(t.image)+'">' : (word ? '' : artSvg(t, w, 200)))+
+    '<span class="scrim"></span><span class="tx"><div class="tt">'+esc(t.title)+'</div><div class="st">'+esc(t.subtitle)+'</div></span></a>';
+}
 function render(){
-  $("pills").innerHTML = CFG.map((r,i)=>`<button class="pill nav" data-row="${i}">${esc(r.title)}</button>`).join("");
-  $("rows").innerHTML = CFG.map((r,ri)=>`<div class="row" data-row="${ri}"><div class="rt">${esc(r.title)}</div><div class="track">`+
-    (r.tiles||[]).map((t,ti)=>{ const ext = t.url && !/^(gym|ref):/.test(t.url);
-      return `<a class="card glass nav${t.size==="hero"?" hero":""}${t.url?"":" empty"}" tabindex="0" data-row="${ri}" data-tile="${ti}" style="--c:${rgb(t.accentColor)}"${ext?` href="${esc(t.url)}"`:""}>`+
-        `${svg(t.iconType,"ic")}<span><div class="tt">${esc(t.title)}</div><div class="st">${esc(t.subtitle)}</div></span></a>`; }).join("")+`</div></div>`).join("");
-  document.querySelectorAll(".pill").forEach(p=>{
-    p.addEventListener("focus",()=>{ const r = +p.dataset.row; showRow(r); const t0 = CFG[r].tiles[0]||{}; hero(CFG[r], {title:CFG[r].title,iconType:t0.iconType,accentColor:t0.accentColor}, [`${CFG[r].tiles.length} tiles`,"Press down to browse this row"], "Browse"); });
+  $("pills").innerHTML = CFG.map((r,i)=>'<button class="pill nav" data-row="'+i+'">'+esc(r.title)+'</button>').join("");
+  $("rows").innerHTML = CFG.map((r,ri)=>'<div class="row" data-row="'+ri+'"><div class="rt">'+esc(r.title)+'</div><div class="track">'+(r.tiles||[]).map((t,ti)=>cardHtml(t,ri,ti)).join("")+'</div></div>').join("");
+  [].forEach.call(document.querySelectorAll(".pill"), p=>{
+    p.addEventListener("focus",()=>{ const r = +p.dataset.row, t0 = CFG[r].tiles[0]||{}; showRow(r); hero(CFG[r], {title:CFG[r].title,iconType:t0.iconType,accentColor:t0.accentColor,art:t0.art}, [CFG[r].tiles.length+" tiles in this row","Press down to browse","Left and right switch rows"], "Browse"); });
     p.addEventListener("click",()=>{ const c = firstCard(+p.dataset.row); if (c) c.focus({preventScroll:true}); });
   });
-  document.querySelectorAll(".card").forEach(c=>{
+  [].forEach.call(document.querySelectorAll(".card"), c=>{
     c.addEventListener("focus",()=>onCard(c));
     c.addEventListener("mouseenter",()=>c.focus({preventScroll:true}));
-    c.addEventListener("click",e=>{ const t = tileOf(c); if (!t.url || /^(gym|ref):/.test(t.url)) { e.preventDefault(); activate(t, +c.dataset.row, +c.dataset.tile); } });
+    c.addEventListener("click",e=>{ const t = tileOf(c); if (!t.url || INTERNAL.test(t.url)) { e.preventDefault(); activate(t, +c.dataset.row, +c.dataset.tile); } });
   });
 }
 const tileOf = c => CFG[+c.dataset.row].tiles[+c.dataset.tile];
-const firstCard = r => document.querySelector(`.card[data-row="${r}"]`);
+const firstCard = r => document.querySelector('.card[data-row="'+r+'"]');
 function showRow(r){
   curRow = r;
-  document.querySelectorAll(".row").forEach(x=>x.classList.toggle("cur", +x.dataset.row===r));
-  document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on", +x.dataset.row===r));
-  const row = document.querySelector(`.row[data-row="${r}"]`); if (row) $("rows").style.transform = `translateY(${-row.offsetTop}px)`;
+  [].forEach.call(document.querySelectorAll(".row"), x=>x.classList.toggle("cur", +x.dataset.row===r));
+  [].forEach.call(document.querySelectorAll(".pill"), x=>x.classList.toggle("on", +x.dataset.row===r));
+  const top = (r === CFG.length-1 && r > 0) ? r-1 : r;   // the last row sits second so the screen never ends in empty space
+  $("rows").style.transform = "translateY("+(-top*ROW_H)+"px)";
   document.documentElement.style.setProperty("--hue", CFG[r].hue || "200,200,210");
 }
 function hero(row, t, brief, act, quiet){
   const h = $("hero"); if (!quiet) { h.classList.remove("swap"); void h.offsetWidth; h.classList.add("swap"); }
-  $("htagt").textContent = row.title; $("htitle").textContent = t.title;
-  $("hbrief").innerHTML = brief.map(b=>`<li>${esc(b)}</li>`).join("");
-  $("hbtnt").textContent = act; $("hsvg").innerHTML = I[t.iconType] || I.globe;
+  $("htagt").textContent = row.title; $("htitle").textContent = t.title; $("htitle").className = (t.title||"").length > 24 ? "long" : "";
+  $("hbrief").innerHTML = brief.map(b=>"<li>"+esc(b)+"</li>").join("");
+  $("hbtnt").textContent = act;
+  if (!quiet) $("hart").innerHTML = t.image ? '<img alt="" src="'+esc(t.image)+'">' : artSvg(t, 1040, 474, artKind(t)==="word" ? "posters" : null, true);
   document.documentElement.style.setProperty("--acc", rgb(t.accentColor));
 }
 function onCard(c, quiet){
   last_ = c; const r = +c.dataset.row, t = tileOf(c); showRow(r);
   hero(CFG[r], t, briefFor(t), actionFor(t), quiet);
-  const tr = c.parentElement, vw = $("view").clientWidth, pad = vw*0.042;
-  let off = +(tr.dataset.off||0), L0 = c.offsetLeft, R1 = L0 + c.offsetWidth;
-  if (R1 - off > vw - pad*2.2) off = R1 - vw + pad*2.2;
+  const tr = c.parentElement, W = 1920, pad = 84;
+  let off = +(tr.dataset.off||0); const L0 = c.offsetLeft, R1 = L0 + c.offsetWidth;
+  if (R1 - off > W - pad) off = R1 - W + pad;
   if (L0 - off < pad) off = L0 - pad;
-  off = Math.max(0, off); tr.dataset.off = off; tr.style.transform = `translateX(${-off}px)`;
+  off = Math.max(0, off); tr.dataset.off = off; tr.style.transform = "translateX("+(-off)+"px)";
 }
 $("hbtn").addEventListener("click",()=>{ if (last_) last_.click(); });
-
 function activate(t, r, ti){
   if (!t.url) return openMgr(r, ti);
   if (/^gym:/.test(t.url)) return openTrain(sessionKey(t.url));
   if (/^ref:/.test(t.url)) return openRef(t.url.slice(4));
+  if (/^cams:/.test(t.url)) return openCams();
+}
+
+/* ---------- players: a local clip if you have one, otherwise the YouTube clip ---------- */
+const LOCAL_MISSING = {};
+function ph(w, text){ w.innerHTML = '<div class="ph">'+svg("dumbbell")+'<span>'+esc(text)+'</span></div>'; }
+function poster(m){
+  const w = document.createElement("div"); w.className = "vid"; const id = EXERCISE_VIDEOS[m.k];
+  if (!id) { ph(w, "No clip yet"); return w; }
+  const im = document.createElement("img"); im.alt = ""; im.addEventListener("error", ()=>{ if (!w.querySelector(".pl")) ph(w, "Clip plays on the TV"); }); im.src = "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"; w.appendChild(im);
+  return w;
+}
+function stopPlayer(w){ [].forEach.call(w.querySelectorAll(".pl"), x=>x.remove()); }
+function startPlayer(w, m){
+  stopPlayer(w); const id = EXERCISE_VIDEOS[m.k];
+  const yt = () => { if (!id) return; const f = document.createElement("iframe"); f.className = "pl"; f.tabIndex = -1; f.setAttribute("referrerpolicy","strict-origin-when-cross-origin"); f.setAttribute("allow","autoplay; encrypted-media");
+    f.src = "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"; w.appendChild(f); };
+  if (LOCAL_MISSING[m.k]) return yt();
+  const v = document.createElement("video"); v.className = "pl"; v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute("muted",""); v.setAttribute("playsinline","");
+  v.addEventListener("error", ()=>{ LOCAL_MISSING[m.k] = 1; if (v.parentNode) { v.remove(); yt(); } }); v.src = "./videos/"+m.k+".mp4"; w.appendChild(v);
 }
 
 /* ---------- training view ---------- */
-let returnTo = null, T = {key:null, ms:[], i:0, focus:false, left:0, int:null};
-function media(m, big){
-  const w = document.createElement("div"); w.className = "vid";
-  const ph = () => { w.innerHTML = `<div class="ph">${svg("dumbbell")}<span>No clip yet</span></div>`; };
-  const yt = () => { const id = EXERCISE_VIDEOS[m.k]; if (!id) return ph();
-    w.innerHTML = `<iframe tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&mute=1&loop=1&playlist=${esc(id)}&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"></iframe>`; };
-  const v = document.createElement("video"); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute("muted",""); v.setAttribute("playsinline","");
-  v.addEventListener("error", yt, {once:true}); v.src = `./videos/${m.k}.mp4`; w.appendChild(v);
-  return w;
+let returnTo = null;
+const T = {key:null, ms:[], i:0, fi:0, rot:1, focus:false, left:0, int:null, rotInt:null, ran:false};
+let PLAYERS = store.get("bqhome.players","2") === "6" ? 6 : 2;
+function motionLabel(){ $("tMotion").textContent = PLAYERS === 6 ? "Motion: all six" : "Motion: 2 at a time"; }
+function updateActive(){
+  [].forEach.call($("tgrid").children, (c,i)=>{ const want = PLAYERS === 6 || i === T.fi || i === T.rot, live = c.classList.contains("live");
+    if (want && !live) { c.classList.add("live"); startPlayer(c.querySelector(".vid"), T.ms[i]); } else if (!want && live) { c.classList.remove("live"); stopPlayer(c.querySelector(".vid")); } });
 }
+function rotate(){ if (T.focus || PLAYERS === 6 || !T.ms.length) return; let n = T.rot; do { n = (n+1) % T.ms.length; } while (n === T.fi && T.ms.length > 1); T.rot = n; updateActive(); }
 function openTrain(key){
   const s = GYM_SESSIONS[key]; if (!s) return; const ms = moves(key);
-  T.key = key; T.ms = ms; T.i = 0;
-  $("ttitle").textContent = s.n; $("tmeta").textContent = `${s.d}  ·  ${ms.length} moves · ${setCount(ms)} work sets  ·  ${equip(ms)}`;
-  returnTo = document.activeElement; $("train").classList.add("open"); setMode(false);
+  T.key = key; T.ms = ms; T.i = 0; T.fi = 0; T.rot = 1;
+  $("ttitle").textContent = s.n; $("tmeta").textContent = s.d+"  ·  "+ms.length+" moves · "+setCount(ms)+" work sets  ·  "+equip(ms);
+  motionLabel(); returnTo = document.activeElement; $("train").classList.add("open"); setMode(false);
 }
 function setMode(focus, idx){
   T.focus = focus; if (idx != null) T.i = idx;
-  $("train").classList.toggle("focus", focus);
-  $("segGrid").classList.toggle("on", !focus); $("segFocus").classList.toggle("on", focus);
-  stopTimer(); $("tgrid").innerHTML = ""; $("fvid").innerHTML = "";
+  $("train").classList.toggle("focus", focus); $("segGrid").classList.toggle("on", !focus); $("segFocus").classList.toggle("on", focus);
+  $("tMotion").style.display = focus ? "none" : "";
+  stopTimer(); clearInterval(T.rotInt); T.rotInt = null; $("tgrid").innerHTML = ""; $("fvid").innerHTML = "";
   if (!focus) {
+    $("tfoot").textContent = PLAYERS === 6 ? "All six clips are playing · OK on a card opens it large with the rest timer · BACK steps out" : "Two clips play at a time and rotate every 12 seconds; the rest show a still · OK opens a card large · BACK steps out";
+    T.fi = T.i; T.rot = (T.i+1) % Math.max(1,T.ms.length);
     T.ms.forEach((m,i)=>{
-      const c = document.createElement("div"); c.className = "cell glass nav"; c.tabIndex = 0; c.dataset.i = i;
-      c.appendChild(media(m)); const n = document.createElement("span"); n.className = "num"; n.textContent = i+1; c.appendChild(n);
+      const c = document.createElement("div"); c.className = "cell nav"; c.tabIndex = 0;
+      c.appendChild(poster(m)); const nb = document.createElement("span"); nb.className = "num"; nb.textContent = i+1; c.appendChild(nb);
+      const lt = document.createElement("span"); lt.className = "livetag"; lt.textContent = "Playing"; c.appendChild(lt);
       const cap = document.createElement("div"); cap.className = "cap";
-      cap.innerHTML = `<div class="l1"><span class="nm">${esc(m.n)}</span><span class="bd">${esc(m.sets.replace(/ × /,"×"))}</span></div><div class="cue">${esc(m.cue)}</div>`;
-      c.appendChild(cap); c.addEventListener("click",()=>setMode(true, i)); $("tgrid").appendChild(c);
+      cap.innerHTML = '<div class="l1"><span class="nm">'+esc(m.n)+'</span><span class="bd">'+esc(m.sets.replace(/ × /,"×"))+'</span></div><div class="cue">'+esc(m.cue)+'</div>';
+      c.appendChild(cap); c.addEventListener("click",()=>setMode(true, i));
+      c.addEventListener("focus",()=>{ T.fi = i; T.i = i; if (T.rot === i) T.rot = (i+1) % T.ms.length; updateActive(); });
+      $("tgrid").appendChild(c);
     });
     const c = $("tgrid").children[T.i] || $("tgrid").children[0]; if (c) c.focus({preventScroll:true});
+    updateActive(); T.rotInt = setInterval(rotate, 12000);
   } else {
-    const m = T.ms[T.i];
-    $("fvid").appendChild(media(m, true));
-    $("fkick").textContent = `Exercise ${T.i+1} of ${T.ms.length} · ${m.eq}`;
-    $("fname").textContent = m.n; $("fbadge").textContent = `${m.sets}${m.rest && m.rest!=="—" ? "  ·  rest "+m.rest : ""}`;
-    $("fcues").innerHTML = (m.more.length?m.more:[m.cue]).map(x=>`<li>${esc(x)}</li>`).join("");
-    T.left = /2 min/.test(m.rest) ? 120 : (parseInt(m.rest)||60); showTime();
-    $("fNext").focus({preventScroll:true});
+    const m = T.ms[T.i], w = poster(m); $("fvid").appendChild(w); startPlayer(w, m);
+    $("fkick").textContent = "Exercise "+(T.i+1)+" of "+T.ms.length+" · "+m.eq;
+    $("fname").textContent = m.n; $("fbadge").textContent = m.sets+(m.rest && m.rest!=="—" ? "  ·  rest "+m.rest : "");
+    $("fcues").innerHTML = (m.more.length?m.more:[m.cue]).map(x=>"<li>"+esc(x)+"</li>").join("");
+    $("tfoot").textContent = "BACK returns to all six";
+    T.left = restOf(m); showTime(); $("fNext").focus({preventScroll:true});
   }
 }
-function showTime(){ const d = $("tdig"); d.classList.toggle("go", T.left<=0 && !!T.ran); d.textContent = (T.left<=0 && T.ran) ? "Go" : `${Math.floor(T.left/60)}:${String(T.left%60).padStart(2,"0")}`; }
+const restOf = m => /2 min/.test(m.rest) ? 120 : (parseInt(m.rest)||60);
+function showTime(){ const d = $("tdig"); d.classList.toggle("go", T.left<=0 && T.ran); d.textContent = (T.left<=0 && T.ran) ? "Go" : Math.floor(T.left/60)+":"+("0"+(T.left%60)).slice(-2); }
 function stopTimer(){ clearInterval(T.int); T.int = null; T.ran = false; $("tlab").textContent = "Rest timer"; }
 function startTimer(sec){ stopTimer(); T.left = sec; T.ran = true; $("tlab").textContent = "Resting"; showTime();
   T.int = setInterval(()=>{ T.left--; showTime(); if (T.left<=0) { clearInterval(T.int); T.int = null; $("tlab").textContent = "Next set"; } }, 1000); }
 $("t60").onclick = ()=>startTimer(60); $("t90").onclick = ()=>startTimer(90);
-$("tReset").onclick = ()=>{ stopTimer(); const m = T.ms[T.i]; T.left = /2 min/.test(m.rest) ? 120 : (parseInt(m.rest)||60); showTime(); };
+$("tReset").onclick = ()=>{ stopTimer(); T.left = restOf(T.ms[T.i]); showTime(); };
 $("fPrev").onclick = ()=>{ setMode(true, (T.i+T.ms.length-1)%T.ms.length); $("fPrev").focus({preventScroll:true}); };
 $("fNext").onclick = ()=>setMode(true, (T.i+1)%T.ms.length);
 $("fBack").onclick = ()=>setMode(false);
-$("segGrid").onclick = ()=>{ setMode(false); };
-$("segFocus").onclick = ()=>{ setMode(true); };
+$("segGrid").onclick = ()=>setMode(false);
+$("segFocus").onclick = ()=>setMode(true);
+$("tMotion").onclick = ()=>{ PLAYERS = PLAYERS === 6 ? 2 : 6; store.set("bqhome.players", String(PLAYERS)); motionLabel(); setMode(false); $("tMotion").focus({preventScroll:true}); };
+function closeTrain(){ stopTimer(); clearInterval(T.rotInt); T.rotInt = null; $("tgrid").innerHTML = ""; $("fvid").innerHTML = ""; }
+
+/* ---------- snow cams ---------- */
+let camInt = null;
+function openCams(){
+  const b = $("cbody"); b.innerHTML = "";
+  const g2 = document.createElement("div"); g2.className = "cgrid"; b.appendChild(g2);
+  SNOW_CAMS.still.forEach(cam=>{ const a = document.createElement("a"); a.className = "cam nav"; a.tabIndex = 0; a.href = cam.page;
+    a.innerHTML = '<div class="vid"></div><div class="cn">'+esc(cam.t)+'<small>'+esc(cam.s)+'</small></div>';
+    const v = a.querySelector(".vid"), im = document.createElement("img"); im.alt = ""; im.dataset.src = cam.src;
+    im.addEventListener("error",()=>{ v.innerHTML = '<div class="ph">'+svg("mountain")+'<span>Frame unavailable · OK opens the resort page</span></div>'; });
+    im.src = cam.src + (cam.src.indexOf("?")<0?"?":"&") + "t=" + Date.now(); v.appendChild(im); g2.appendChild(a); });
+  const sec = document.createElement("div"); sec.className = "csec"; sec.textContent = "Live video on the resorts' own pages"; b.appendChild(sec);
+  const rowb = document.createElement("div"); rowb.className = "rowb"; b.appendChild(rowb);
+  SNOW_CAMS.link.forEach(l=>{ const a = document.createElement("a"); a.className = "btn nav"; a.tabIndex = 0; a.href = l.u; a.textContent = l.t+" · "+l.s; rowb.appendChild(a); });
+  clearInterval(camInt); camInt = setInterval(()=>{ [].forEach.call(g2.querySelectorAll("img"), im=>{ const s = im.dataset.src; im.src = s + (s.indexOf("?")<0?"?":"&") + "t=" + Date.now(); }); }, 60000);
+  returnTo = document.activeElement; $("cams").classList.add("open"); g2.children[0].focus({preventScroll:true});
+}
+function closeCams(){ clearInterval(camInt); camInt = null; $("cbody").innerHTML = ""; }
 
 /* ---------- reference sheet ---------- */
 function openRef(id){
   const s = REF_SHEETS[id]; if (!s) return;
   $("rtitle").textContent = s.t; $("rdesc").textContent = s.d || "";
-  $("rbody").innerHTML = (s.sec||[]).map(sec=>`<div class="sh">${esc(sec.h)}</div>`+sec.items.map(it=>Array.isArray(it)
-    ? `<div class="ri"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>`
-    : `<a class="ri nav" tabindex="0" href="${esc(it.u)}"><b>${esc(it.t)}</b><span>${esc(it.s||"")}</span><small>${esc(host(it.u))}</small></a>`).join("")).join("");
+  $("rbody").innerHTML = (s.sec||[]).map(sec=>'<div class="sh">'+esc(sec.h)+'</div>'+sec.items.map(it=>Array.isArray(it)
+    ? '<div class="ri"><b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span></div>'
+    : '<a class="ri nav" tabindex="0" href="'+esc(it.u)+'"><b>'+esc(it.t)+'</b><span>'+esc(it.s||"")+'</span><small>'+esc(host(it.u))+'</small></a>').join("")).join("");
   $("rbody").style.transform = "none";
   returnTo = document.activeElement; $("ref").classList.add("open");
-  $("rbody").querySelectorAll("a.ri").forEach(a=>a.addEventListener("focus",()=>{ const h = $("rbodyw").clientHeight; $("rbody").style.transform = `translateY(${-Math.max(0, Math.min(a.offsetTop - h*0.4, $("rbody").scrollHeight - h))}px)`; }));
-  ($("rbody").querySelector("a.ri") || $("ref").querySelector("[data-close].btn")).focus({preventScroll:true});
+  [].forEach.call($("rbody").querySelectorAll("a.ri"), a=>a.addEventListener("focus",()=>{ const h = $("rbodyw").clientHeight; $("rbody").style.transform = "translateY("+(-Math.max(0, Math.min(a.offsetTop - h*0.4, $("rbody").scrollHeight - h)))+"px)"; }));
+  ($("rbody").querySelector("a.ri") || $("ref").querySelector(".btn[data-close]")).focus({preventScroll:true});
 }
 
 /* ---------- link manager ---------- */
 const COLORS = ["#E0A15C","#FF6259","#F0C75E","#9BC27A","#7FD1C2","#6EA8FF","#7F9FD6","#D8D3C8","#C99564","#B58CFF"];
-const PICK_ICONS = ["globe","play","film","tv","ball","mountain","car","radar","mic","plan","book","docs","printer","cube","dumbbell"];
-let M = { row:0, edit:-1, color:COLORS[0], icon:"globe" };
+const PICK_ICONS = ["tv","ball","mountain","car","radar","sun","mic","plan","column","book","city","printer","table","cube","node","docs","dumbbell","chart","globe"];
+const M = { row:0, edit:-1, color:COLORS[0], icon:"tv" };
 const msg = t => { $("mmsg").textContent = t; };
 function fillForm(t){
-  const live = t && t.url; $("fTitle").value = live ? t.title : ""; $("fSub").value = live ? (t.subtitle||"") : ""; $("fUrl").value = t ? (t.url||"") : "";
-  $("fBrief").value = live && t.brief ? t.brief.join("\n") : ""; M.color = live ? (t.accentColor||COLORS[0]) : COLORS[0]; M.icon = live ? (t.iconType||"globe") : "globe";
+  const live = t && t.url; $("fTitle").value = live ? t.title : ""; $("fSub").value = live ? (t.subtitle||"") : ""; $("fUrl").value = t ? (t.url||"") : ""; $("fImg").value = live ? (t.image||"") : "";
+  $("fBrief").value = live && t.brief ? t.brief.join("\n") : ""; M.color = live ? (t.accentColor||COLORS[0]) : COLORS[0]; M.icon = live && PICK_ICONS.indexOf(t.iconType)>=0 ? t.iconType : (live ? (t.iconType||"tv") : "tv");
 }
 function openMgr(row, tile){
   M.row = row==null ? curRow : row; M.edit = tile==null ? -1 : tile;
@@ -678,30 +845,31 @@ function openMgr(row, tile){
   returnTo = document.activeElement; $("mgr").classList.add("open"); $("fTitle").focus({preventScroll:true});
 }
 function drawMgr(){
-  $("mcat").innerHTML = CFG.map((r,i)=>`<button class="ch nav${i===M.row?" sel":""}" data-cat="${i}">${esc(r.title)}</button>`).join("");
-  $("mcol").innerHTML = COLORS.map(c=>`<button class="sw nav${c===M.color?" sel":""}" data-col="${c}" style="background:${c}" aria-label="colour ${c}"></button>`).join("");
-  $("mico").innerHTML = PICK_ICONS.map(k=>`<button class="ch icb nav${k===M.icon?" sel":""}" data-ico="${k}" aria-label="${k} icon">${svg(k)}</button>`).join("");
-  $("mlistin").innerHTML = CFG[M.row].tiles.map((t,i)=>`<div class="lirow"><button class="li nav" data-edit="${i}"><span class="d" style="background:${esc(t.accentColor||"#888")}"></span><span>${esc(t.title)}</span><small>${esc(t.url||"empty")}</small></button><button class="btn nav" data-del="${i}" aria-label="Remove ${esc(t.title)}">✕</button></div>`).join("");
-  $("mcat").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{ M.row = +b.dataset.cat; M.edit = -1; $("mtitle").textContent = "Add a tile"; drawMgr(); document.querySelectorAll("#mcat [data-cat]")[M.row].focus(); });
-  $("mcol").querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{ M.color = b.dataset.col; drawMgr(); document.querySelector(`[data-col="${M.color}"]`).focus(); });
-  $("mico").querySelectorAll("[data-ico]").forEach(b=>b.onclick=()=>{ M.icon = b.dataset.ico; drawMgr(); document.querySelector(`[data-ico="${M.icon}"]`).focus(); });
-  $("mlistin").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{ M.edit = +b.dataset.edit; fillForm(CFG[M.row].tiles[M.edit]); $("mtitle").textContent = "Edit tile"; drawMgr(); $("fUrl").focus(); });
-  $("mlistin").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.del, t = CFG[M.row].tiles[i];
-    CFG[M.row].tiles.splice(i,1); M.edit = -1; persist(); render(); drawMgr(); msg(`Removed “${t.title}”.`);
-    const nx = $("mlistin").querySelector(`[data-edit="${Math.min(i, CFG[M.row].tiles.length-1)}"]`); (nx||$("mNew")).focus(); });
-  $("mlistin").querySelectorAll(".nav").forEach(x=>x.addEventListener("focus",()=>{ const h = $("mlist").clientHeight; $("mlistin").style.transform = `translateY(${-Math.max(0, x.parentElement.offsetTop - h*0.4)}px)`; }));
+  $("mcat").innerHTML = CFG.map((r,i)=>'<button class="ch nav'+(i===M.row?" sel":"")+'" data-cat="'+i+'">'+esc(r.title)+'</button>').join("");
+  $("mcol").innerHTML = COLORS.map(c=>'<button class="sw nav'+(c===M.color?" sel":"")+'" data-col="'+c+'" style="background:'+c+'" aria-label="colour '+c+'"></button>').join("");
+  $("mico").innerHTML = PICK_ICONS.map(k=>'<button class="ch icb nav'+(k===M.icon?" sel":"")+'" data-ico="'+k+'" aria-label="'+k+' artwork">'+svg(k)+'</button>').join("");
+  $("mlistin").innerHTML = CFG[M.row].tiles.map((t,i)=>'<div class="lirow"><button class="li nav" data-edit="'+i+'"><span class="d" style="background:'+esc(t.accentColor||"#888")+'"></span><span>'+esc(t.title)+'</span><small>'+esc(t.url||"empty")+'</small></button><button class="btn nav" data-del="'+i+'" aria-label="Remove '+esc(t.title)+'">✕</button></div>').join("");
+  [].forEach.call($("mcat").querySelectorAll("[data-cat]"), b=>b.onclick=()=>{ M.row = +b.dataset.cat; M.edit = -1; $("mtitle").textContent = "Add a tile"; drawMgr(); document.querySelectorAll("#mcat [data-cat]")[M.row].focus(); });
+  [].forEach.call($("mcol").querySelectorAll("[data-col]"), b=>b.onclick=()=>{ M.color = b.dataset.col; drawMgr(); document.querySelector('[data-col="'+M.color+'"]').focus(); });
+  [].forEach.call($("mico").querySelectorAll("[data-ico]"), b=>b.onclick=()=>{ M.icon = b.dataset.ico; drawMgr(); document.querySelector('[data-ico="'+M.icon+'"]').focus(); });
+  [].forEach.call($("mlistin").querySelectorAll("[data-edit]"), b=>b.onclick=()=>{ M.edit = +b.dataset.edit; fillForm(CFG[M.row].tiles[M.edit]); $("mtitle").textContent = "Edit tile"; drawMgr(); $("fUrl").focus(); });
+  [].forEach.call($("mlistin").querySelectorAll("[data-del]"), b=>b.onclick=()=>{ const i = +b.dataset.del, t = CFG[M.row].tiles[i];
+    CFG[M.row].tiles.splice(i,1); M.edit = -1; persist(); render(); drawMgr(); msg("Removed “"+t.title+"”.");
+    const nx = $("mlistin").querySelector('[data-edit="'+Math.min(i, CFG[M.row].tiles.length-1)+'"]'); (nx||$("mNew")).focus(); });
+  [].forEach.call($("mlistin").querySelectorAll(".nav"), x=>x.addEventListener("focus",()=>{ const h = $("mlist").clientHeight; $("mlistin").style.transform = "translateY("+(-Math.max(0, Math.min(x.parentElement.offsetTop - h*0.4, $("mlistin").scrollHeight - h)))+"px)"; }));
 }
 $("mNew").onclick = ()=>{ M.edit = -1; fillForm(null); $("fUrl").value = ""; $("mtitle").textContent = "Add a tile"; msg(""); drawMgr(); $("fTitle").focus(); };
 $("mSave").onclick = ()=>{
   let url = $("fUrl").value.trim(); const title = $("fTitle").value.trim();
   if (!title) { msg("Give the tile a title."); $("fTitle").focus(); return; }
-  if (url && !/^(https?:|gym:|ref:)/i.test(url)) url = "https://" + url;
+  if (url && !/^(https?:|gym:|ref:|cams:)/i.test(url)) url = "https://" + url;
   const old = M.edit>=0 ? CFG[M.row].tiles[M.edit] : {};
-  const tile = Object.assign({}, old, { title, subtitle:$("fSub").value.trim(), url, accentColor:M.color, iconType:M.icon });
+  const tile = Object.assign({}, old, { title:title, subtitle:$("fSub").value.trim(), url:url, accentColor:M.color, iconType:M.icon });
   const br = $("fBrief").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,3); if (br.length) tile.brief = br; else delete tile.brief;
+  const img = $("fImg").value.trim(); if (img) tile.image = img; else delete tile.image;
   if (M.edit>=0) CFG[M.row].tiles[M.edit] = tile; else { CFG[M.row].tiles.push(tile); M.edit = CFG[M.row].tiles.length-1; }
   const ok = persist(); render(); drawMgr(); $("mtitle").textContent = "Edit tile";
-  msg(ok ? `Saved “${title}” in ${CFG[M.row].title}.` : "Saved for now, but this browser won't keep it after a reload. Use Export config.");
+  msg(ok ? "Saved “"+title+"” in "+CFG[M.row].title+"." : "Saved for now, but this browser won't keep it after a reload. Use Export config.");
 };
 const exportText = () => "const LAUNCHER_CONFIG = " + JSON.stringify(CFG, null, 2) + ";";
 $("mExp").onclick = ()=>{ $("mio").value = exportText(); msg("Paste this over LAUNCHER_CONFIG in the file to make it permanent."); };
@@ -712,31 +880,32 @@ $("mImp").onclick = ()=>{ const raw = $("mio").value.trim().replace(/^const\s+LA
   try { const p = JSON.parse(raw); if (!Array.isArray(p) || !p.every(r=>r && Array.isArray(r.tiles))) throw 0; CFG = p; M.row = 0; M.edit = -1; persist(); render(); drawMgr(); msg("Imported."); }
   catch(e) { msg("That isn't a valid config. Paste the exported text exactly."); } };
 let resetArm = false;
-$("mReset").onclick = ()=>{ if (!resetArm) { resetArm = true; msg("Press Reset again to go back to the built-in tiles."); setTimeout(()=>resetArm=false, 4000); return; }
+$("mReset").onclick = ()=>{ if (!resetArm) { resetArm = true; msg("Press Reset again to go back to the built-in tiles."); setTimeout(()=>{resetArm=false;}, 4000); return; }
   resetArm = false; CFG = clone(LAUNCHER_CONFIG); try{localStorage.removeItem(KEY);}catch(e){} M.row = 0; M.edit = -1; render(); drawMgr(); msg("Back to the built-in tiles."); };
 $("manage").onclick = ()=>openMgr(curRow, null);
 
-/* ---------- overlays ---------- */
+/* ---------- overlays: BACK always steps out exactly one level ---------- */
 const openOv = () => document.querySelector(".ov.open");
 function closeOv(){
   const o = openOv(); if (!o) return;
-  if (o.id === "train") { if (T.focus) return setMode(false); stopTimer(); $("tgrid").innerHTML = ""; $("fvid").innerHTML = ""; }
+  if (o.id === "train") { if (T.focus) return setMode(false); closeTrain(); }
+  if (o.id === "cams") closeCams();
   o.classList.remove("open");
   const alive = el => el && document.body.contains(el);
-  const t = alive(returnTo) ? returnTo : alive(last_) ? last_ : (document.querySelector(`.card[data-row="${M.row}"][data-tile="${Math.max(0,M.edit)}"]`) || firstCard(curRow));
+  const t = alive(returnTo) ? returnTo : alive(last_) ? last_ : (document.querySelector('.card[data-row="'+M.row+'"][data-tile="'+Math.max(0,M.edit)+'"]') || firstCard(curRow));
   if (t) t.focus({preventScroll:true});
 }
-document.querySelectorAll("[data-close]").forEach(x=>x.addEventListener("click", closeOv));
+[].forEach.call(document.querySelectorAll("[data-close]"), x=>x.addEventListener("click", closeOv));
 
 /* ---------- D-pad navigation ---------- */
 const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-const cardsIn = r => [...document.querySelectorAll(`.card[data-row="${r}"]`)];
+const cardsIn = r => [].slice.call(document.querySelectorAll('.card[data-row="'+r+'"]'));
 function nearestByX(list, from){
   const x = el => el.offsetLeft - (+(el.parentElement.dataset.off||0)) + el.offsetWidth/2;
   const fx = x(from); let best = list[0], d = Infinity; list.forEach(el=>{ const dd = Math.abs(x(el)-fx); if (dd < d) { d = dd; best = el; } }); return best;
 }
 function mainMove(dir, cur){
-  const pills = [...document.querySelectorAll(".pill")], f = el => el && el.focus({preventScroll:true});
+  const pills = [].slice.call(document.querySelectorAll(".pill")), f = el => el && el.focus({preventScroll:true});
   if (cur.classList.contains("card")) {
     const r = +cur.dataset.row, i = +cur.dataset.tile, row = cardsIn(r);
     if (dir==="L" && i>0) f(row[i-1]); else if (dir==="R" && i<row.length-1) f(row[i+1]);
@@ -755,27 +924,27 @@ function mainMove(dir, cur){
 }
 function move(dir){
   const ov = openOv();
-  if (!ov && document.activeElement && mainMove(dir, document.activeElement)) return;
-  const items = [...(ov||document).querySelectorAll(".nav")].filter(visible).filter(el=>ov || !el.closest(".ov"));
-  const cur = items.includes(document.activeElement) ? document.activeElement : null;
-  if (!cur) { const t = items.find(x=>x.classList.contains("card")) || items[0]; if (t) t.focus({preventScroll:true}); return; }
+  if (!ov && document.activeElement && document.activeElement.classList && mainMove(dir, document.activeElement)) return;
+  const items = [].slice.call((ov||document).querySelectorAll(".nav")).filter(visible).filter(el=>ov || !el.closest(".ov"));
+  const cur = items.indexOf(document.activeElement) >= 0 ? document.activeElement : null;
+  if (!cur) { const t = items.filter(x=>x.classList.contains("card"))[0] || items[0]; if (t) t.focus({preventScroll:true}); return; }
   const a = cur.getBoundingClientRect(), ax = a.left + a.width/2, ay = a.top + a.height/2;
   let best = null, bs = Infinity;
-  for (const el of items) { if (el === cur) continue;
+  items.forEach(el=>{ if (el === cur) return;
     const b = el.getBoundingClientRect(), dx = b.left + b.width/2 - ax, dy = b.top + b.height/2 - ay; let main, cross;
     const gapX = (b.right > a.left && b.left < a.right) ? 0 : Math.min(Math.abs(b.left-a.right), Math.abs(a.left-b.right));
-    if (dir==="L") { if (b.right > a.left + 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) continue; main = -dx; cross = Math.abs(dy)*3; }
-    else if (dir==="R") { if (b.left < a.right - 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) continue; main = dx; cross = Math.abs(dy)*3; }
-    else if (dir==="U") { if (b.bottom > a.top + 4) continue; main = a.top - b.bottom; cross = gapX*1.5 + Math.abs(dx)*0.05; }
-    else { if (b.top < a.bottom - 4) continue; main = b.top - a.bottom; cross = gapX*1.5 + Math.abs(dx)*0.05; }
-    if (main + cross < bs) { bs = main + cross; best = el; } }
+    if (dir==="L") { if (b.right > a.left + 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) return; main = -dx; cross = Math.abs(dy)*3; }
+    else if (dir==="R") { if (b.left < a.right - 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) return; main = dx; cross = Math.abs(dy)*3; }
+    else if (dir==="U") { if (b.bottom > a.top + 4) return; main = a.top - b.bottom; cross = gapX*1.5 + Math.abs(dx)*0.05; }
+    else { if (b.top < a.bottom - 4) return; main = b.top - a.bottom; cross = gapX*1.5 + Math.abs(dx)*0.05; }
+    if (main + cross < bs) { bs = main + cross; best = el; } });
   if (best) best.focus({preventScroll:true});
 }
 document.addEventListener("keydown", e=>{
   const k = e.keyCode, el = document.activeElement || {}, typing = /^(INPUT|TEXTAREA)$/.test(el.tagName||"");
   const dir = k===37?"L":k===39?"R":k===38?"U":k===40?"D":null;
-  const back = k===461 || k===10009 || e.key==="Escape" || (k===8 && !typing) || e.key==="BrowserBack";
-  if (back) { if (openOv()) { e.preventDefault(); closeOv(); } else if (last_ && document.body.contains(last_)) { e.preventDefault(); last_.focus({preventScroll:true}); } return; }
+  const back = k===461 || k===10009 || k===27 || (k===8 && !typing);
+  if (back) { if (openOv()) { e.preventDefault(); closeOv(); } else if (last_ && document.body.contains(last_) && el !== last_) { e.preventDefault(); last_.focus({preventScroll:true}); } return; }
   if (dir) {
     if (typing && (dir==="L"||dir==="R")) { if (!(dir==="L" ? el.selectionStart===0 : el.selectionEnd===el.value.length)) return; }
     if (typing && el.tagName==="TEXTAREA" && (dir==="U"||dir==="D")) { if (!(dir==="U" ? el.selectionStart===0 : el.selectionEnd===el.value.length)) return; }
@@ -784,8 +953,10 @@ document.addEventListener("keydown", e=>{
   if (k===13 && !typing) { if (el.classList && el.classList.contains("nav")) { e.preventDefault(); el.click(); } }
   else if (k===13 && el.tagName==="INPUT") { e.preventDefault(); move("D"); }
 });
+// if focus is ever lost (a click on empty space), put it back on the last tile
+document.addEventListener("focusout", ()=>{ setTimeout(()=>{ const a = document.activeElement; if (!a || a === document.body) { const ov = openOv(); const t = ov ? ov.querySelector(".nav") : (last_ && document.body.contains(last_) ? last_ : firstCard(curRow)); if (t) t.focus({preventScroll:true}); } }, 0); });
 
-function tick(){ const d = new Date(), h = d.getHours(); $("clock").textContent = `${((h+11)%12)+1}:${String(d.getMinutes()).padStart(2,"0")}`; }
+function tick(){ const d = new Date(), h = d.getHours(); $("clock").textContent = (((h+11)%12)+1)+":"+("0"+d.getMinutes()).slice(-2); }
 tick(); setInterval(tick, 15000);
 render();
 const fc = firstCard(0); if (fc) fc.focus({preventScroll:true});
