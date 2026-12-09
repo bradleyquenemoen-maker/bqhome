@@ -74,8 +74,8 @@ button,input,textarea{font:inherit;color:inherit}
 </section>
 
 <style>
-  #pills{position:relative;z-index:2;display:flex;gap:.7vw;padding:2.2vh 4vw 1.2vh;white-space:nowrap}
-  .pill{font-size:max(18px,1vw);font-weight:700;padding:.6em 1.25em;border-radius:99px;color:var(--mute);cursor:pointer;
+  #pills{position:relative;z-index:2;display:flex;overflow:hidden;gap:.7vw;padding:2.2vh 4vw 1.2vh;white-space:nowrap}
+  .pill{flex:none;font-size:max(18px,1vw);font-weight:700;padding:.6em 1.25em;border-radius:99px;color:var(--mute);cursor:pointer;
     border:1px solid transparent;transition:all .16s;background:none}
   .pill.on{color:var(--ink);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
   .pill:focus{color:#141414;background:var(--ink);border-color:var(--ink);transform:scale(1.06);box-shadow:0 0 0 3px var(--amber)}
