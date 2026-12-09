@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BQ Home</title>
+<meta name="claude:search" content="A 10-foot TV launcher in the style of Apple TV and Plex with an architectural, Swiss-grid look. A large hero stage previews the focused tile; a pill bar jumps between five rows of widescreen cards for media, sports and outdoors, architecture, fabrication and training. Includes a home-gym workout library by muscle group, and a remote-friendly link manager that saves custom tiles in the browser and exports the config. Deep charcoal with walnut-amber accents.">
+<style>
+/* VOICE: calm living-room OS, read from ten feet — few words, big type, generous dark air.
+   IDEA: a backlit architectural sheet: Swiss datum lines and tick marks frame a hero "stage".
+   PICTURE: the hero stage — giant title + glass icon plate that re-lights in the focused tile's colour.
+   COLOUR and TYPE: matte charcoal #0F1012, walnut-amber #D97736 for focus and action; Inter / Plus Jakarta Sans / Segoe UI, bold.
+   LAYOUT: hero 35vh, category pills, one active row + the next peeking below; slide-in sheets for gym and link manager. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#0F1012;--ink:#F5F2EC;--mute:#B4B0A9;--dim:#7C7872;--amber:#D97736;--line:rgba(245,242,236,.09);--acc:217,119,54}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:"Inter","Plus Jakarta Sans","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:max(18px,1vw)}
+button,input,textarea{font:inherit;color:inherit}
+.nav:focus{outline:none}
+</style>
+</head>
+<body>
+
+<style>
+  #stage{position:relative;height:35vh;min-height:300px;padding:4.2vh 4vw 0;overflow:hidden}
+  #glow{position:absolute;inset:0;transition:background .5s ease;
+    background:radial-gradient(60vw 55vh at 82% 0%,rgba(var(--acc),.34),transparent 62%),
+               radial-gradient(40vw 40vh at 0% 120%,rgba(var(--acc),.14),transparent 60%)}
+  #datum{position:absolute;left:4vw;right:4vw;bottom:0;height:1px;background:var(--line)}
+  #datum i{position:absolute;bottom:0;width:1px;height:10px;background:rgba(245,242,236,.25)}
+  #vdatum{position:absolute;top:0;bottom:0;left:4vw;width:1px;background:linear-gradient(180deg,transparent,var(--line) 30%,var(--line))}
+  #hero{position:relative;z-index:1;display:flex;height:100%;align-items:center;padding-left:2.2vw}
+  #hcopy{flex:1;max-width:58vw}
+  #htag{display:inline-flex;align-items:center;gap:.6em;font-size:max(16px,.9vw);font-weight:700;letter-spacing:.04em;
+    padding:.45em .9em;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px)}
+  #htag b{width:.6em;height:.6em;border-radius:50%;background:rgb(var(--acc));transition:background .4s}
+  #htitle{font-size:max(54px,4.4vw);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin:2.2vh 0 1.4vh;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hsub{font-size:max(22px,1.45vw);color:#DAD6CF;line-height:1.35;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hact{display:flex;align-items:center;gap:.8em;margin-top:2.6vh;font-size:max(18px,1.05vw);font-weight:600;color:var(--mute)}
+  #hact kbd{font:inherit;font-weight:800;color:#141414;background:var(--amber);border-radius:.4em;padding:.25em .7em}
+  #hplate{position:relative;width:max(170px,13vw);height:max(170px,13vw);border-radius:28%;flex:none;margin-right:2vw;
+    display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);box-shadow:0 3vh 6vh rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+  #hplate svg{width:56%;height:56%;color:rgb(var(--acc));transition:color .4s}
+  #hero.swap #hcopy,#hero.swap #hplate{animation:in .32s ease}
+  @keyframes in{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  #corner{position:absolute;z-index:2;top:3.6vh;right:4vw;display:flex;align-items:center;gap:.8vw}
+  .glass{background:rgba(20,21,24,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:99px}
+  #status{display:flex;align-items:center;gap:1.1em;padding:.55em 1.1em;font-size:max(16px,.85vw);color:var(--mute);font-weight:600;white-space:nowrap}
+  #status .dot{width:.55em;height:.55em;border-radius:50%;background:#5ec27a;box-shadow:0 0 .8em #5ec27a}
+  #clock{color:var(--ink);font-size:max(20px,1.15vw);font-weight:700;font-variant-numeric:tabular-nums}
+  #manage{padding:.55em 1.1em;font-size:max(16px,.85vw);font-weight:700;cursor:pointer;color:var(--ink);transition:all .15s}
+  #manage:focus,#manage:hover{background:var(--amber);color:#141414;border-color:var(--amber);transform:scale(1.06)}
+</style>
+<section id="stage">
+  <div id="glow"></div><div id="vdatum"></div><div id="datum"></div>
+  <div id="corner">
+    <div id="status" class="glass"><span class="dot"></span><span>MSI · 192.168.50.220</span><span id="clock">--:--</span></div>
+    <button id="manage" class="glass nav" data-zone="top">＋ Manage links</button>
+  </div>
+  <div id="hero">
+    <div id="hcopy">
+      <span id="htag"><b></b><span id="htagt">Cinema &amp; Media</span></span>
+      <h1 id="htitle">BQ Home</h1>
+      <p id="hsub">Your living-room launcher</p>
+      <div id="hact"><kbd>OK</kbd><span id="hactt">Open</span></div>
+    </div>
+    <div id="hplate"><svg id="hsvg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></svg></div>
+  </div>
+</section>
+
+<style>
+  #pills{position:relative;z-index:2;display:flex;gap:.7vw;padding:2.2vh 4vw 1.2vh;white-space:nowrap}
+  .pill{font-size:max(18px,1vw);font-weight:700;padding:.6em 1.25em;border-radius:99px;color:var(--mute);cursor:pointer;
+    border:1px solid transparent;transition:all .16s;background:none}
+  .pill.on{color:var(--ink);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+  .pill:focus{color:#141414;background:var(--ink);border-color:var(--ink);transform:scale(1.06);box-shadow:0 0 0 3px var(--amber)}
+  #view{position:relative;height:calc(65vh - 9vh);overflow:hidden}
+  #rows{position:absolute;left:0;right:0;top:0;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+  .row{padding:1.2vh 0 2.4vh;transition:opacity .25s}
+  .row:not(.cur){opacity:.42}
+  .rt{font-size:max(22px,1.35vw);font-weight:800;letter-spacing:-.01em;margin:0 4vw 1.4vh;display:flex;align-items:baseline;gap:.8em}
+  .rt small{font-size:max(16px,.85vw);font-weight:600;color:var(--dim);letter-spacing:0}
+  .track{display:flex;gap:max(18px,1.25vw);padding:1.6vh 4vw;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .card{position:relative;flex:none;width:max(260px,16.2vw);height:max(146px,9.1vw);border-radius:max(14px,.85vw);overflow:hidden;
+    text-decoration:none;color:var(--ink);cursor:pointer;border:1px solid rgba(255,255,255,.08);
+    background:radial-gradient(120% 120% at 100% 0%,rgba(var(--c),.55),transparent 55%),
+               radial-gradient(90% 90% at 0% 100%,rgba(var(--c),.2),transparent 60%),#191B1F;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .card.hero{width:max(540px,33.6vw)}
+  .card .ic{position:absolute;top:max(16px,1vw);left:max(16px,1vw);width:max(52px,3.1vw);height:max(52px,3.1vw);border-radius:28%;
+    display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(10px)}
+  .card .ic svg{width:60%;height:60%}
+  .card .ghost{position:absolute;right:-6%;bottom:-18%;width:52%;height:auto;opacity:.12}
+  .card.hero .ghost{width:34%;opacity:.16}
+  .card .tx{position:absolute;left:max(16px,1vw);right:max(16px,1vw);bottom:max(14px,.9vw)}
+  .card .tt{font-size:max(20px,1.3vw);font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card.hero .tt{font-size:max(28px,1.9vw)}
+  .card .st{font-size:max(16px,.9vw);color:rgba(245,242,236,.72);font-weight:500;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .bd{position:absolute;top:max(16px,1vw);right:max(16px,1vw);font-size:max(14px,.72vw);font-weight:800;letter-spacing:.06em;
+    padding:.3em .6em;border-radius:.4em;background:rgba(0,0,0,.35);color:rgba(245,242,236,.85)}
+  .card.empty{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),#15171A;border-style:dashed;border-color:rgba(255,255,255,.2)}
+  .card:focus{transform:scale(1.06);border-color:var(--amber);z-index:3;
+    box-shadow:0 0 0 3px var(--amber),0 0 0 6px rgba(255,255,255,.85),0 2.4vh 4vh rgba(0,0,0,.6)}
+</style>
+<nav id="pills"></nav>
+<div id="view"><div id="rows"></div></div>
+
+<style>
+  .ov{position:fixed;inset:0;z-index:20;display:none}
+  .ov.open{display:block}
+  .scrim{position:absolute;inset:0;background:rgba(8,8,10,.72);backdrop-filter:blur(6px)}
+  #sheet .pane{position:absolute;top:0;right:0;bottom:0;width:62vw;background:linear-gradient(180deg,#17181B,#111214);
+    border-left:1px solid rgba(255,255,255,.1);padding:6vh 3.6vw 4vh;display:flex;flex-direction:column;animation:slide .3s cubic-bezier(.2,.7,.2,1)}
+  @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  .k{font-size:max(16px,.85vw);font-weight:800;letter-spacing:.08em;color:var(--amber)}
+  #gtitle{font-size:max(46px,3.3vw);font-weight:800;letter-spacing:-.02em;margin:1vh 0 1.2vh}
+  #gdesc{font-size:max(19px,1.12vw);color:#D2CEC7;line-height:1.45;max-width:48vw}
+  #gstats{display:flex;gap:3vw;margin:2.6vh 0 1.6vh;padding:1.6vh 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #gstats div{font-size:max(14px,.75vw);font-weight:800;letter-spacing:.08em;color:var(--dim)}
+  #gstats b{display:block;font-size:max(30px,1.9vw);color:var(--ink);letter-spacing:-.01em;margin-top:.2vh}
+  #gstats .eq b{font-size:max(18px,1.05vw);margin-top:1vh;font-weight:700}
+  #glistw{flex:1;overflow:hidden;position:relative}
+  #glist{transition:transform .25s ease}
+  .ex{display:grid;grid-template-columns:3vw 1fr auto max(120px,7vw) max(90px,5vw);gap:1.2vw;align-items:center;padding:1.4vh 1vw;
+    border-radius:.7vw;border:2px solid transparent;color:var(--ink);text-decoration:none}
+  .ex .n0{font-weight:800;font-size:max(20px,1.2vw);color:var(--dim)}
+  .ex .nm{font-size:max(21px,1.22vw);font-weight:800}
+  .ex .cue{font-size:max(16px,.88vw);color:var(--mute);margin-top:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex .eq{font-size:max(14px,.78vw);font-weight:800;padding:.35em .7em;border-radius:.4em;background:rgba(255,255,255,.08);white-space:nowrap}
+  .ex .sr{font-size:max(21px,1.25vw);font-weight:800;text-align:right;white-space:nowrap}
+  .ex .rs{font-size:max(16px,.85vw);color:var(--mute);text-align:right;white-space:nowrap}
+  .ex:focus{background:rgba(217,119,54,.16);border-color:var(--amber)}
+  .ex:focus .n0{color:var(--amber)}
+  .sec{font-size:max(15px,.8vw);font-weight:800;letter-spacing:.1em;color:var(--dim);padding:2vh 1vw .6vh}
+  .foot{font-size:max(16px,.82vw);color:var(--dim);margin-top:1.6vh}
+</style>
+<div id="sheet" class="ov"><div class="scrim" data-close></div><div class="pane">
+  <div class="k" id="gkick">GYM LIBRARY</div>
+  <h2 id="gtitle">—</h2>
+  <p id="gdesc"></p>
+  <div id="gstats"></div>
+  <div id="glistw"><div id="glist"></div></div>
+  <div class="foot">OK on an exercise opens a form video on YouTube · BACK to close</div>
+</div></div>
+
+<style>
+  #mgr .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1500px,82vw);max-height:90vh;overflow:hidden;
+    background:rgba(24,25,28,.92);border:1px solid rgba(255,255,255,.12);border-radius:1.2vw;backdrop-filter:blur(20px);
+    padding:4vh 2.6vw;display:grid;grid-template-columns:1.15fr 1fr;gap:2.4vw;box-shadow:0 4vh 10vh rgba(0,0,0,.6)}
+  #mgr h2{font-size:max(34px,2.2vw);font-weight:800;letter-spacing:-.02em;margin:.6vh 0 2.2vh}
+  .lab{font-size:max(15px,.78vw);font-weight:800;letter-spacing:.08em;color:var(--dim);margin:1.6vh 0 .8vh}
+  .chips{display:flex;flex-wrap:wrap;gap:.6vw}
+  .ch{font-size:max(17px,.92vw);font-weight:700;padding:.5em 1em;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer}
+  .ch.sel{background:rgba(217,119,54,.22);border-color:var(--amber);color:#fff}
+  .ch:focus,.btn:focus,.inp:focus,.li:focus{box-shadow:0 0 0 3px var(--amber);border-color:var(--amber)}
+  .sw{width:max(44px,2.4vw);height:max(44px,2.4vw);border-radius:50%;border:3px solid transparent;cursor:pointer}
+  .sw.sel{border-color:#fff}
+  .icb{width:max(56px,3vw);height:max(56px,3vw);border-radius:.7vw;display:flex;align-items:center;justify-content:center;padding:0}
+  .icb svg{width:62%;height:62%}
+  .inp{width:100%;font-size:max(20px,1.1vw);padding:.6em .8em;border-radius:.6vw;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+  .btns{display:flex;gap:.8vw;margin-top:2.4vh;flex-wrap:wrap}
+  .btn{font-size:max(18px,1vw);font-weight:800;padding:.7em 1.3em;border-radius:.7vw;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+  .btn.pri{background:var(--amber);color:#141414;border-color:var(--amber)}
+  #mlist{display:flex;flex-direction:column;gap:.6vh;max-height:34vh;overflow:hidden;position:relative}
+  #mlistin{transition:transform .2s}
+  .lirow{display:flex;gap:.6vw;align-items:center;margin-bottom:.6vh}
+  .li{flex:1;display:flex;align-items:center;gap:.8vw;padding:.55em .8em;border-radius:.6vw;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:left}
+  .li .d{width:.8em;height:.8em;border-radius:50%;flex:none}
+  .li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  .li small{margin-left:auto;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+  .del{padding:.55em .8em}
+  #mio{width:100%;height:16vh;margin-top:1vh;font-size:max(15px,.8vw);font-family:Consolas,"Cascadia Mono",monospace;resize:none}
+  #mmsg{font-size:max(16px,.85vw);color:var(--amber);min-height:1.4em;margin-top:1vh}
+</style>
+<div id="mgr" class="ov"><div class="scrim" data-close></div><div class="box">
+  <div>
+    <div class="k">MANAGE LINKS</div>
+    <h2 id="mtitle">Add a tile</h2>
+    <div class="lab">ROW</div><div class="chips" id="mcat"></div>
+    <div class="two">
+      <div><div class="lab">TITLE</div><input class="inp nav" id="fTitle" placeholder="e.g. Local news"></div>
+      <div><div class="lab">SUBTITLE</div><input class="inp nav" id="fSub" placeholder="short line"></div>
+    </div>
+    <div class="lab">URL</div><input class="inp nav" id="fUrl" placeholder="https://">
+    <div class="lab">COLOUR</div><div class="chips" id="mcol"></div>
+    <div class="lab">ICON</div><div class="chips" id="mico"></div>
+    <div class="btns"><button class="btn pri nav" id="mSave">Save tile</button><button class="btn nav" id="mNew">New</button><button class="btn nav" data-close>Close</button></div>
+  </div>
+  <div>
+    <div class="lab" style="margin-top:0">TILES IN THIS ROW · OK to edit</div>
+    <div id="mlist"><div id="mlistin"></div></div>
+    <div class="lab">BACKUP</div>
+    <div class="btns" style="margin-top:0"><button class="btn nav" id="mExp">Export config</button><button class="btn nav" id="mCopy">Copy</button><button class="btn nav" id="mDl">Download</button><button class="btn nav" id="mImp">Import</button><button class="btn nav" id="mReset">Reset</button></div>
+    <textarea class="inp nav" id="mio" spellcheck="false" placeholder="Export shows your config here. To import, paste a config and press Import."></textarea>
+    <div id="mmsg"></div>
+  </div>
+</div></div>
+
+<script>
+/* =====================================================================
+   LAUNCHER_CONFIG — edit this to change the home screen.
+   Each row:  { id, title, subtitle, tiles: [ ... ] }
+   Each tile: { title, subtitle, url, accentColor, iconType, size? }
+     url          any web address. "gym:<muscle>" or "gym:r:<routine>" opens the
+                  built-in workout library. Leave "" for an empty slot you fill on the TV.
+     accentColor  hex colour for the card glow, e.g. "#D97736"
+     iconType     one of: film play tv globe plus ball mountain car radar mic plan column
+                  book city printer laser table joint cube node docs sun dumbbell ezbar
+                  cable band bench chest back shoulder leg core stretch meal chart
+     size         "hero" for a double-width card
+   Changes made with "Manage links" are saved in this browser; use Export
+   config to copy them back into this file permanently.
+   ===================================================================== */
+const LAUNCHER_CONFIG = [
+  { id:"cinema", title:"Cinema & Media", subtitle:"your library first", tiles:[
+    { title:"Jellyfin", subtitle:"Your movies & shows on the MSI", url:"http://192.168.50.220:8096", accentColor:"#D97736", iconType:"film", size:"hero" },
+    { title:"YouTube", subtitle:"TV layout", url:"https://www.youtube.com/tv", accentColor:"#E0443C", iconType:"play" },
+    { title:"Netflix", subtitle:"Subscription", url:"https://www.netflix.com", accentColor:"#C9302C", iconType:"tv" },
+    { title:"Prime Video", subtitle:"Subscription", url:"https://www.primevideo.com", accentColor:"#3B8FD9", iconType:"tv" },
+    { title:"Criterion Channel", subtitle:"Film history & the canon", url:"https://www.criterionchannel.com", accentColor:"#C8C2B8", iconType:"film" },
+    { title:"Kanopy", subtitle:"Free with a library card", url:"https://www.kanopy.com", accentColor:"#8FA66B", iconType:"film" },
+    { title:"Internet Archive Films", subtitle:"Public-domain features", url:"https://archive.org/details/feature_films", accentColor:"#9A948B", iconType:"film" },
+    { title:"Web Media 1", subtitle:"Press OK to set a link", url:"", accentColor:"#6E7B8B", iconType:"plus" },
+    { title:"Web Media 2", subtitle:"Press OK to set a link", url:"", accentColor:"#6E7B8B", iconType:"plus" },
+    { title:"Web Media 3", subtitle:"Press OK to set a link", url:"", accentColor:"#6E7B8B", iconType:"plus" }
+  ]},
+  { id:"gameday", title:"Game Day & Outdoors", subtitle:"sports, snow and the weather", tiles:[
+    { title:"UK Athletics", subtitle:"Wildcats schedule & scores", url:"https://ukathletics.com", accentColor:"#2F6BD8", iconType:"ball", size:"hero" },
+    { title:"ESPN", subtitle:"ESPN+ & SEC Network streams", url:"https://www.espn.com/watch/", accentColor:"#D8453A", iconType:"ball" },
+    { title:"YouTube TV", subtitle:"Live channels", url:"https://tv.youtube.com", accentColor:"#E0443C", iconType:"tv" },
+    { title:"Snow cams", subtitle:"Resort webcams & reports", url:"https://www.onthesnow.com", accentColor:"#9CC3E6", iconType:"mountain" },
+    { title:"Overlanding builds", subtitle:"Rigs, routes, camp setups", url:"https://www.youtube.com/results?search_query=overlanding+build", accentColor:"#A38A5E", iconType:"car" },
+    { title:"Porsche builds", subtitle:"Restos, safari 911s", url:"https://www.youtube.com/results?search_query=porsche+911+safari+build", accentColor:"#C9A227", iconType:"car" },
+    { title:"Radar", subtitle:"National Weather Service", url:"https://radar.weather.gov", accentColor:"#5FB3A6", iconType:"radar" },
+    { title:"Lexington forecast", subtitle:"NWS Louisville office", url:"https://www.weather.gov/lmk/", accentColor:"#5FB3A6", iconType:"sun" }
+  ]},
+  { id:"arch", title:"Architecture & Studio", subtitle:"lectures, channels, precedents", tiles:[
+    { title:"Harvard GSD", subtitle:"Public lectures", url:"https://www.youtube.com/results?search_query=Harvard+GSD+lecture", accentColor:"#B8A27E", iconType:"mic", size:"hero" },
+    { title:"Yale Architecture", subtitle:"Lecture series", url:"https://www.youtube.com/results?search_query=Yale+School+of+Architecture+lecture", accentColor:"#5B7DB8", iconType:"mic" },
+    { title:"Louisiana Channel", subtitle:"Architect interviews", url:"https://www.youtube.com/results?search_query=Louisiana+Channel+architect", accentColor:"#C8C2B8", iconType:"mic" },
+    { title:"Stewart Hicks", subtitle:"Design ideas, explained", url:"https://www.youtube.com/results?search_query=Stewart+Hicks+architecture", accentColor:"#D97736", iconType:"plan" },
+    { title:"30X40 Design Workshop", subtitle:"Residential process", url:"https://www.youtube.com/results?search_query=30X40+Design+Workshop", accentColor:"#A38A5E", iconType:"plan" },
+    { title:"The B1M", subtitle:"Construction & megaprojects", url:"https://www.youtube.com/results?search_query=The+B1M", accentColor:"#E5B93C", iconType:"city" },
+    { title:"ArchDaily", subtitle:"Projects & drawings", url:"https://www.archdaily.com", accentColor:"#8C9AA6", iconType:"column" },
+    { title:"Divisare", subtitle:"Project photography", url:"https://divisare.com", accentColor:"#C8C2B8", iconType:"column" },
+    { title:"Atlas of Places", subtitle:"Maps, drawings, essays", url:"https://www.atlasofplaces.com", accentColor:"#8FA66B", iconType:"plan" },
+    { title:"UK Libraries", subtitle:"Your school library", url:"https://libraries.uky.edu", accentColor:"#2F6BD8", iconType:"book" }
+  ]},
+  { id:"shop", title:"Shop, CAD & Fabrication", subtitle:"print, cut, build, model", tiles:[
+    { title:"MakerWorld", subtitle:"Bambu Lab models", url:"https://makerworld.com", accentColor:"#3FAE5A", iconType:"printer", size:"hero" },
+    { title:"Printables", subtitle:"Prusa community models", url:"https://www.printables.com", accentColor:"#E8692E", iconType:"printer" },
+    { title:"xTool Projects", subtitle:"Laser project library", url:"https://www.atomm.com", accentColor:"#4C8DF0", iconType:"laser" },
+    { title:"Blacktail Studio", subtitle:"Statement furniture", url:"https://www.youtube.com/results?search_query=Blacktail+Studio", accentColor:"#A0703F", iconType:"table" },
+    { title:"Ishitani Furniture", subtitle:"Japanese joinery", url:"https://www.youtube.com/results?search_query=Ishitani+Furniture", accentColor:"#C49A6C", iconType:"joint" },
+    { title:"Revit Help", subtitle:"Autodesk docs", url:"https://help.autodesk.com", accentColor:"#2C7BD1", iconType:"docs" },
+    { title:"Revit API Docs", subtitle:"For pyRevit & add-ins", url:"https://www.revitapidocs.com", accentColor:"#2C7BD1", iconType:"cube" },
+    { title:"Rhino Learn", subtitle:"Rhino 8 docs & tutorials", url:"https://www.rhino3d.com/learn/", accentColor:"#9AA3AD", iconType:"cube" },
+    { title:"Grasshopper", subtitle:"Parametric community", url:"https://www.grasshopper3d.com", accentColor:"#6E9E4F", iconType:"node" },
+    { title:"Twinmotion", subtitle:"Render & animation", url:"https://www.twinmotion.com", accentColor:"#E5B93C", iconType:"sun" }
+  ]},
+  { id:"train", title:"Training & Fuel", subtitle:"home gym: dumbbells · EZ bar · bench · cable · band", tiles:[
+    { title:"Today’s session", subtitle:"Picked by weekday", url:"gym:today", accentColor:"#D97736", iconType:"dumbbell", size:"hero" },
+    { title:"Chest", subtitle:"6 moves · DB, bench, cable", url:"gym:chest", accentColor:"#D97736", iconType:"chest" },
+    { title:"Back", subtitle:"7 moves · DB, EZ, cable, band", url:"gym:back", accentColor:"#C1683A", iconType:"back" },
+    { title:"Shoulders", subtitle:"6 moves · DB, cable, band", url:"gym:shoulders", accentColor:"#D98A36", iconType:"shoulder" },
+    { title:"Arms", subtitle:"8 moves · EZ, DB, cable", url:"gym:arms", accentColor:"#B85A2E", iconType:"ezbar" },
+    { title:"Legs", subtitle:"7 moves · DB, bench, cable", url:"gym:legs", accentColor:"#C9783E", iconType:"leg" },
+    { title:"Abs", subtitle:"6 moves · cable, bench, DB", url:"gym:abs", accentColor:"#A86A45", iconType:"core" },
+    { title:"Band stretch", subtitle:"12-minute routine", url:"gym:stretch", accentColor:"#5FB3A6", iconType:"stretch" },
+    { title:"Push day", subtitle:"Routine · ~55 min", url:"gym:r:push", accentColor:"#D97736", iconType:"chest" },
+    { title:"Pull day", subtitle:"Routine · ~55 min", url:"gym:r:pull", accentColor:"#C1683A", iconType:"back" },
+    { title:"Legs + abs", subtitle:"Routine · ~60 min", url:"gym:r:legday", accentColor:"#C9783E", iconType:"leg" },
+    { title:"Full body 45", subtitle:"Routine · 45 min", url:"gym:r:full", accentColor:"#D98A36", iconType:"dumbbell" },
+    { title:"Arm pump 30", subtitle:"Routine · supersets", url:"gym:r:pump", accentColor:"#B85A2E", iconType:"ezbar" },
+    { title:"Jeff Nippard", subtitle:"Evidence-based training", url:"https://www.youtube.com/results?search_query=Jeff+Nippard", accentColor:"#4C8DF0", iconType:"dumbbell" },
+    { title:"Renaissance Periodization", subtitle:"Hypertrophy & diet", url:"https://www.youtube.com/results?search_query=Renaissance+Periodization", accentColor:"#E0443C", iconType:"dumbbell" },
+    { title:"Alan Thrall", subtitle:"Barbell technique", url:"https://www.youtube.com/results?search_query=Alan+Thrall", accentColor:"#9A948B", iconType:"ezbar" },
+    { title:"Stronger By Science", subtitle:"Research, made usable", url:"https://www.strongerbyscience.com", accentColor:"#5B7DB8", iconType:"chart" },
+    { title:"High-protein meal prep", subtitle:"Cheap, repeatable meals", url:"https://www.youtube.com/results?search_query=high+protein+meal+prep+cheap", accentColor:"#8FA66B", iconType:"meal" }
+  ]}
+];
+
+/* ---------- GYM_LIBRARY — your equipment: dumbbells, EZ bar, bench, cable pulley, stretch band.
+   [ name, equipment, sets × reps, rest, cue ].  ["sec","LABEL"] adds a sub-heading. ---------- */
+const GYM_LIBRARY = {
+  chest:{n:"Chest",d:"Presses and flys with dumbbells, the bench and the cable. Train it twice a week, 10–16 hard sets total.",ex:[
+    ["Dumbbell bench press","DB + bench","4 × 6–10","2 min","Shoulder blades pinned, lower to mid-chest"],
+    ["Incline dumbbell press","DB + bench","3 × 8–12","2 min","Bench at 30°; skip if your bench is flat-only"],
+    ["Dumbbell fly","DB + bench","3 × 10–15","90 s","Soft elbows, deep stretch, stop before the bells touch"],
+    ["Low-to-high cable fly","Cable","3 × 12–15","60 s","Pulley low, sweep up to chin height"],
+    ["EZ-bar close-grip press","EZ bar + bench","3 × 8–10","90 s","Hands shoulder-width, elbows tucked"],
+    ["Push-up","Bodyweight","2 × 1 shy of failure","60 s","Feet on the bench to make it harder"]]},
+  back:{n:"Back",d:"Rows for thickness, cable pulldowns for width. Pull with the elbows, not the hands.",ex:[
+    ["One-arm dumbbell row","DB + bench","4 × 8–12 / side","90 s","Knee and hand on bench, row to the hip"],
+    ["Kneeling cable lat pulldown","Cable","3 × 10–12","90 s","Pulley high, kneel, drive elbows to ribs"],
+    ["Chest-supported dumbbell row","DB + bench","3 × 10–12","90 s","Chest on an incline bench, no hip drive"],
+    ["EZ-bar bent-over row","EZ bar","3 × 8–10","2 min","Hinge to about 45°, bar to the belly button"],
+    ["Cable straight-arm pulldown","Cable","3 × 12–15","60 s","Arms long, sweep to the thighs"],
+    ["Dumbbell pullover","DB + bench","3 × 10–12","60 s","Across the bench, ribs down"],
+    ["Band face pull","Band","2 × 15–20","45 s","Anchor at face height, pull to the eyes"]]},
+  shoulders:{n:"Shoulders",d:"One heavy press, then lots of side and rear-delt volume — that's what makes shoulders look wide.",ex:[
+    ["Seated dumbbell press","DB + bench","4 × 6–10","2 min","Bench upright, press slightly in front of the head"],
+    ["Dumbbell lateral raise","DB","4 × 12–20","60 s","Lead with the elbows, stop at shoulder height"],
+    ["Cable lateral raise","Cable","3 × 12–15 / side","60 s","Pulley low, cable behind you"],
+    ["Rear-delt dumbbell fly","DB + bench","3 × 12–20","60 s","Chest on incline bench, arms wide"],
+    ["EZ-bar wide upright row","EZ bar","3 × 10–12","90 s","Wide grip, stop at the lower chest"],
+    ["Band pull-apart","Band","2 × 20","45 s","Arms straight, squeeze the shoulder blades"]]},
+  arms:{n:"Arms",d:"Biceps and triceps, best done as supersets. The EZ bar does the heavy work; cables and dumbbells finish.",ex:[
+    ["sec","BICEPS"],
+    ["EZ-bar curl","EZ bar","3 × 8–12","90 s","Elbows pinned, no swing"],
+    ["Incline dumbbell curl","DB + bench","3 × 10–12","60 s","Bench at 45°, arms hang behind you"],
+    ["Hammer curl","DB","3 × 10–12","60 s","Neutral grip; builds forearm and brachialis"],
+    ["Cable curl","Cable","3 × 12–15","60 s","Pulley low, step back for tension at the bottom"],
+    ["sec","TRICEPS"],
+    ["EZ-bar skull crusher","EZ bar + bench","3 × 8–12","90 s","Lower to the forehead or just behind it"],
+    ["Cable pushdown","Cable","3 × 12–15","60 s","Pulley high, elbows still, lock out hard"],
+    ["Overhead dumbbell extension","DB + bench","3 × 10–12","60 s","Seated, one bell in both hands, deep stretch"],
+    ["Overhead cable extension","Cable","2 × 12–15","60 s","Face away from the pulley"]]},
+  legs:{n:"Legs",d:"No rack needed: single-leg work and slow lowering do the heavy lifting. Take sets close to failure.",ex:[
+    ["Goblet squat","DB","4 × 8–12","2 min","3-second lowering, elbows inside the knees"],
+    ["Dumbbell Romanian deadlift","DB","4 × 8–12","2 min","Hips back, bells close to the legs"],
+    ["Bulgarian split squat","DB + bench","3 × 8–12 / leg","90 s","Rear foot on the bench — the best leg builder here"],
+    ["Dumbbell hip thrust","DB + bench","3 × 10–15","90 s","Upper back on the bench, squeeze 1 s"],
+    ["Cable pull-through","Cable","3 × 12–15","60 s","Pulley low, face away, hinge and snap the hips"],
+    ["Dumbbell walking lunge","DB","2 × 10 / leg","90 s","Long steps for glutes, short for quads"],
+    ["Single-leg calf raise","DB","3 × 12–20 / leg","45 s","Pause 2 s in the bottom stretch"]]},
+  abs:{n:"Abs",d:"Weighted crunching plus anti-rotation. 6–10 hard sets a week, adding load over time.",ex:[
+    ["Kneeling cable crunch","Cable","3 × 12–15","60 s","Pulley high, curl ribs to pelvis"],
+    ["Bench lying leg raise","Bench","3 × 10–15","60 s","Grip the bench, lift the hips at the top"],
+    ["Cable woodchop","Cable","3 × 10 / side","45 s","Rotate through the torso, arms long"],
+    ["Pallof press","Cable or band","3 × 10 / side","45 s","Resist the twist, press straight out"],
+    ["Weighted dead bug","DB","3 × 8 / side","45 s","Low back flat the whole time"],
+    ["Plank","Bodyweight","3 × 30–60 s","45 s","Squeeze glutes, push the floor away"]]},
+  stretch:{n:"Band stretch",d:"A 12-minute stretch-band routine for after lifting or rest days. Breathe slowly, no bouncing.",ex:[
+    ["Band shoulder dislocates","Band","2 × 10","—","Wide grip, slow arc over the head and back"],
+    ["Band lat stretch","Band","2 × 30 s / side","—","Anchor high, sit the hips back, reach long"],
+    ["Band chest opener","Band","2 × 30 s","—","Band behind the back, open the chest"],
+    ["Lying band hamstring stretch","Band","2 × 30 s / leg","—","Band on the foot, leg straight"],
+    ["Couch hip-flexor stretch","Bench","2 × 45 s / side","—","Back foot up on the bench, tuck the pelvis"],
+    ["Figure-4 glute stretch","Bodyweight","2 × 30 s / side","—","Ankle over knee, pull the thigh in"],
+    ["Band calf & ankle stretch","Band","2 × 30 s / side","—","Seated, band around the ball of the foot"],
+    ["Thoracic open book","Bodyweight","1 × 8 / side","—","On your side, rotate the top arm open"],
+    ["Cat-cow","Bodyweight","1 × 10","—","Slow, one vertebra at a time"]]}
+};
+const GYM_ROUTINES = {
+  push:{n:"Push day",d:"Chest, shoulders and triceps. About 55 minutes.",from:[["chest",0],["chest",1],["shoulders",0],["chest",3],["shoulders",1],["arms",6],["arms",5]]},
+  pull:{n:"Pull day",d:"Back, rear delts and biceps. About 55 minutes.",from:[["back",0],["back",1],["back",2],["shoulders",3],["arms",1],["arms",3],["back",6]]},
+  legday:{n:"Legs + abs",d:"Single-leg focus plus core. About 60 minutes.",from:[["legs",2],["legs",1],["legs",3],["legs",0],["legs",6],["abs",0],["abs",3]]},
+  full:{n:"Full body 45",d:"For a 45-minute day: one move per muscle, 3 hard sets each.",from:[["legs",0],["chest",0],["back",0],["shoulders",1],["legs",1],["arms",0],["arms",6]]},
+  pump:{n:"Arm pump 30",d:"Three biceps–triceps supersets in about 30 minutes.",from:[["arms",0],["arms",4],["arms",2],["arms",6],["arms",1],["arms",7]]},
+  mobility:{n:"Band mobility 12",d:"The full stretch routine. Daily is fine.",from:[["stretch",0],["stretch",1],["stretch",2],["stretch",3],["stretch",4],["stretch",5],["stretch",6],["stretch",7],["stretch",8]]}
+};
+const GYM_WEEK = ["mobility","push","pull","legday","mobility","full","pump"]; // Sunday → Saturday
+
+{
+/* ---------- icons ---------- */
+const I = {
+  film:'<rect x="30" y="44" width="140" height="112" rx="14"/><path d="M30 78h140M30 122h140M64 44v34M100 44v34M136 44v34M64 122v34M100 122v34M136 122v34" stroke-width="8"/>',
+  play:'<rect x="24" y="44" width="152" height="112" rx="30"/><path d="M86 74l42 26-42 26z" fill="currentColor"/>',
+  tv:'<rect x="24" y="40" width="152" height="100" rx="12"/><path d="M70 172h60M100 140v32"/>',
+  globe:'<circle cx="100" cy="100" r="72"/><path d="M28 100h144M100 28c-32 34-32 110 0 144M100 28c32 34 32 110 0 144" stroke-width="7"/>',
+  plus:'<path d="M100 46v108M46 100h108" stroke-width="14"/>',
+  ball:'<circle cx="100" cy="100" r="72"/><path d="M100 28v144M30 82c40 14 100 14 140 0M30 118c40-14 100-14 140 0" stroke-width="7"/>',
+  mountain:'<path d="M14 168l60-96 30 46 22-30 60 80z"/><path d="M60 94l14-22 14 22-14 10z" fill="currentColor"/><path d="M146 46l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="currentColor" stroke-width="3"/>',
+  car:'<path d="M26 126l14-40c4-10 12-16 24-16h72c12 0 20 6 24 16l14 40v26H26z"/><circle cx="62" cy="152" r="14" fill="#0F1012"/><circle cx="138" cy="152" r="14" fill="#0F1012"/><path d="M40 108h120" stroke-width="7"/>',
+  radar:'<circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="44" stroke-width="7"/><path d="M100 100L150 50" stroke-width="9"/><circle cx="132" cy="120" r="8" fill="currentColor"/>',
+  mic:'<rect x="74" y="24" width="52" height="92" rx="26"/><path d="M48 98c0 30 24 52 52 52s52-22 52-52M100 150v26M72 176h56"/>',
+  plan:'<rect x="28" y="28" width="144" height="144"/><path d="M28 100h72v72M100 100V62h72M132 100v72" stroke-width="7"/>',
+  column:'<path d="M36 42h128M46 58h108M36 168h128M46 152h108"/><path d="M62 58v94M88 58v94M112 58v94M138 58v94" stroke-width="7"/>',
+  book:'<path d="M100 52c-24-14-50-16-74-10v116c24-6 50-4 74 10c24-14 50-16 74-10V42c-24-6-50-4-74 10z"/><path d="M100 52v116" stroke-width="7"/>',
+  city:'<path d="M20 176h160M34 176V92h36v84M70 176V48h46v128M116 176v-72h44v72"/><path d="M84 72h18M84 96h18M84 120h18M84 144h18" stroke-width="6"/>',
+  printer:'<rect x="34" y="28" width="132" height="144" rx="12"/><path d="M34 62h132" stroke-width="7"/><path d="M84 142h32l-6-30H90z" fill="currentColor"/><path d="M100 62v44" stroke-width="5"/>',
+  laser:'<rect x="30" y="30" width="140" height="70" rx="10"/><path d="M100 100v40" stroke-width="5"/><path d="M40 160h120" stroke-width="7"/><circle cx="100" cy="146" r="6" fill="currentColor"/>',
+  table:'<rect x="18" y="68" width="164" height="18" rx="5" fill="currentColor"/><path d="M40 86l-10 82M160 86l10 82M70 86v48h60V86" stroke-width="9"/>',
+  joint:'<rect x="22" y="78" width="82" height="44"/><rect x="96" y="78" width="82" height="44"/><path d="M104 90H86v20h18" stroke-width="7"/>',
+  cube:'<path d="M100 24l70 38v76l-70 38-70-38V62z"/><path d="M30 62l70 38 70-38M100 100v76" stroke-width="7"/>',
+  node:'<circle cx="46" cy="58" r="18"/><circle cx="154" cy="58" r="18"/><circle cx="100" cy="150" r="18"/><path d="M64 58h72M56 74l34 60M144 74l-34 60" stroke-width="7"/>',
+  docs:'<path d="M50 24h70l32 32v120H50z"/><path d="M120 24v32h32M72 96h58M72 120h58M72 144h40" stroke-width="7"/>',
+  sun:'<circle cx="100" cy="100" r="34"/><path d="M100 22v24M100 154v24M22 100h24M154 100h24M45 45l17 17M138 138l17 17M155 45l-17 17M62 138l-17 17" stroke-width="9"/>',
+  dumbbell:'<rect x="18" y="66" width="22" height="68" rx="6" fill="currentColor" stroke="none"/><rect x="44" y="50" width="26" height="100" rx="7" fill="currentColor" stroke="none"/><rect x="130" y="50" width="26" height="100" rx="7" fill="currentColor" stroke="none"/><rect x="160" y="66" width="22" height="68" rx="6" fill="currentColor" stroke="none"/><path d="M70 100h60" stroke-width="14"/>',
+  ezbar:'<path d="M14 100h34l13-14 15 28 24-28 24 28 15-28 13 14h34" stroke-width="10"/><rect x="22" y="62" width="16" height="76" rx="5" fill="currentColor" stroke="none"/><rect x="162" y="62" width="16" height="76" rx="5" fill="currentColor" stroke="none"/>',
+  cable:'<path d="M40 20v160M40 30h92"/><circle cx="142" cy="40" r="14" stroke-width="8"/><path d="M150 52l-38 98" stroke-width="5"/><path d="M96 150h34l-6 20h-22z" fill="currentColor"/>',
+  band:'<path d="M30 118c20-70 120-70 140 0c-20 40-120 40-140 0z" stroke-width="12"/><rect x="14" y="102" width="30" height="34" rx="9" fill="currentColor"/><rect x="156" y="102" width="30" height="34" rx="9" fill="currentColor"/>',
+  bench:'<rect x="26" y="78" width="148" height="22" rx="8" fill="currentColor"/><path d="M50 100v62M150 100v62M36 162h28M136 162h28M120 78l30-38"/>',
+  chest:'<path d="M24 70c24-18 52-18 76 0c24-18 52-18 76 0v34c-20 30-56 32-76 14c-20 18-56 16-76-14z"/><path d="M100 70v48" stroke-width="7"/>',
+  back:'<path d="M100 22v156" stroke-width="8"/><path d="M100 50c-30-6-56 4-66 30c-8 22 2 52 26 70M100 50c30-6 56 4 66 30c8 22-2 52-26 70"/>',
+  shoulder:'<circle cx="100" cy="56" r="22"/><path d="M30 150c0-40 24-66 70-66s70 26 70 66"/><path d="M34 148c0-26 8-40 22-48M166 148c0-26-8-40-22-48" stroke-width="16"/>',
+  leg:'<path d="M78 20v62c0 22-12 38-12 58v38h44M122 20v58c0 24 12 40 12 62v38" />',
+  core:'<rect x="60" y="24" width="80" height="152" rx="30"/><path d="M100 36v128M66 72h68M66 106h68M70 140h60" stroke-width="7"/>',
+  stretch:'<circle cx="70" cy="40" r="14" stroke-width="9"/><path d="M70 56l10 50 50 24M80 106l-40 60M130 130l36-58"/><path d="M166 72c-30 0-60 10-86 34" stroke-width="5" stroke-dasharray="6 8"/>',
+  meal:'<circle cx="100" cy="106" r="58"/><circle cx="100" cy="106" r="30" stroke-width="6"/><path d="M26 40v52M18 40v26c0 10 16 10 16 0V40M176 40c-14 10-14 40 0 52v82" stroke-width="7"/>',
+  chart:'<path d="M28 172h144M28 172V28" stroke-width="8"/><path d="M50 140l36-40 28 22 46-60" stroke-width="10"/><circle cx="160" cy="62" r="9" fill="currentColor"/>'
+};
+const ICON_KEYS = Object.keys(I);
+const svg = (k, cls="") => `<svg class="${cls}" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.globe}</svg>`;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h||"").trim()); if(!m) return "217,119,54"; const n = parseInt(m[1],16); return `${n>>16&255},${n>>8&255},${n&255}`; };
+const $ = id => document.getElementById(id);
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+
+/* ---------- config load / save ---------- */
+const KEY = "bqhome.config.v1";
+const clone = o => JSON.parse(JSON.stringify(o));
+let CFG = clone(LAUNCHER_CONFIG);
+try { const s = localStorage.getItem(KEY); if (s) { const p = JSON.parse(s); if (Array.isArray(p) && p.length) CFG = p; } } catch(e) {}
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(CFG)); return true; } catch(e) { return false; } }
+
+/* ---------- render rows ---------- */
+let curRow = 0, last = null;
+function render(){
+  $("pills").innerHTML = CFG.map((r,i)=>`<button class="pill nav" data-row="${i}">${esc(r.title)}</button>`).join("");
+  $("rows").innerHTML = CFG.map((r,ri)=>`<div class="row" data-row="${ri}"><div class="rt">${esc(r.title)}${r.subtitle?`<small>${esc(r.subtitle)}</small>`:""}</div><div class="track">`+
+    (r.tiles||[]).map((t,ti)=>{
+      const empty = !t.url; const gym = /^gym:/.test(t.url||""); const yt0 = /youtube\.com\/results/.test(t.url||"");
+      const badge = empty ? "EMPTY" : gym ? (t.url.indexOf("gym:r:")===0?"ROUTINE":t.url==="gym:today"?"TODAY":"LIBRARY") : yt0 ? "YOUTUBE" : "";
+      const href = (!empty && !gym) ? ` href="${esc(t.url)}"` : "";
+      return `<a class="card nav${t.size==="hero"?" hero":""}${empty?" empty":""}" tabindex="0" data-row="${ri}" data-tile="${ti}" style="--c:${rgb(t.accentColor)}"${href}>`+
+        `<span class="ic">${svg(t.iconType)}</span>${badge?`<span class="bd">${badge}</span>`:""}${svg(t.iconType,"ghost")}`+
+        `<span class="tx"><div class="tt">${esc(t.title)}</div><div class="st">${esc(t.subtitle)}</div></span></a>`;
+    }).join("")+`</div></div>`).join("");
+  document.querySelectorAll(".pill").forEach(p=>{
+    p.addEventListener("focus",()=>{ showRow(+p.dataset.row); heroRow(+p.dataset.row); });
+    p.addEventListener("click",()=>{ const c = firstCard(+p.dataset.row); if (c) c.focus({preventScroll:true}); });
+  });
+  document.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("focus",()=>onCard(c));
+    c.addEventListener("mouseenter",()=>c.focus({preventScroll:true}));
+    c.addEventListener("click",e=>{ const t = tileOf(c); if (!t.url || /^gym:/.test(t.url)) { e.preventDefault(); activate(t, +c.dataset.row, +c.dataset.tile); } });
+  });
+}
+const tileOf = c => CFG[+c.dataset.row].tiles[+c.dataset.tile];
+const firstCard = r => document.querySelector(`.card[data-row="${r}"]`);
+
+function showRow(r){
+  curRow = r;
+  document.querySelectorAll(".row").forEach(x=>x.classList.toggle("cur", +x.dataset.row===r));
+  document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on", +x.dataset.row===r));
+  const row = document.querySelector(`.row[data-row="${r}"]`); if (row) $("rows").style.transform = `translateY(${-row.offsetTop}px)`;
+}
+function setAcc(c){ document.documentElement.style.setProperty("--acc", c); }
+function hero(tag, title, sub, act, icon, color){
+  const h = $("hero"); h.classList.remove("swap"); void h.offsetWidth; h.classList.add("swap");
+  $("htagt").textContent = tag; $("htitle").textContent = title; $("hsub").textContent = sub; $("hactt").textContent = act;
+  $("hsvg").innerHTML = I[icon] || I.globe; setAcc(color);
+}
+function heroRow(r){ const row = CFG[r]; hero(row.title, row.title, row.subtitle || "", "Browse this row", (row.tiles[0]||{}).iconType, rgb((row.tiles[0]||{}).accentColor)); }
+function onCard(c){
+  last = c; const r = +c.dataset.row, t = tileOf(c); showRow(r);
+  let act = "Open";
+  if (!t.url) act = "Set this tile's link";
+  else if (/^gym:/.test(t.url)) act = t.url.indexOf("gym:r:")===0 || t.url==="gym:today" ? "Start this session" : "Open the exercise library";
+  else if (/youtube\.com\/results/.test(t.url)) act = "Search on YouTube";
+  else { try { act = "Open " + new URL(t.url).host.replace(/^www\./,""); } catch(e) {} }
+  let sub = t.subtitle || ""; if (t.url==="gym:today") sub = "Today: " + GYM_ROUTINES[GYM_WEEK[new Date().getDay()]].n;
+  hero(CFG[r].title, t.title, sub, act, t.iconType, rgb(t.accentColor));
+  // keep the card inside the track viewport
+  const tr = c.parentElement, vw = $("view").clientWidth, pad = vw*0.04;
+  let off = +(tr.dataset.off||0), L0 = c.offsetLeft, R1 = L0 + c.offsetWidth;
+  if (R1 - off > vw - pad) off = R1 - vw + pad;
+  if (L0 - off < pad) off = L0 - pad;
+  off = Math.max(0, off); tr.dataset.off = off; tr.style.transform = `translateX(${-off}px)`;
+}
+
+/* ---------- activation ---------- */
+function activate(t, r, ti){
+  if (!t.url) { openMgr(r, ti); return; }
+  if (t.url === "gym:today") { openGym("r", GYM_WEEK[new Date().getDay()]); return; }
+  if (t.url.indexOf("gym:r:")===0) { openGym("r", t.url.slice(6)); return; }
+  if (t.url.indexOf("gym:")===0) { openGym("m", t.url.slice(4)); return; }
+}
+
+/* ---------- gym sheet ---------- */
+let returnTo = null;
+function openGym(kind, key){
+  let title, desc, list, kick;
+  if (kind === "m") { const m = GYM_LIBRARY[key]; if (!m) return; title = m.n; desc = m.d; list = m.ex; kick = "GYM LIBRARY"; }
+  else { const r = GYM_ROUTINES[key]; if (!r) return; title = r.n; desc = r.d; kick = "ROUTINE";
+    list = r.from.map(([mk,i])=>GYM_LIBRARY[mk].ex.filter(e=>e[0]!=="sec")[i]).filter(Boolean); }
+  const moves = list.filter(e=>e[0]!=="sec");
+  const sets = moves.reduce((a,e)=>a + (parseInt(e[2])||0), 0);
+  const eq = [...new Set(moves.flatMap(e=>e[1].split(/ \+ | or /)).map(x=>x==="DB"?"Dumbbells":x.charAt(0).toUpperCase()+x.slice(1)))].join(" · ");
+  $("gkick").textContent = kick; $("gtitle").textContent = title; $("gdesc").textContent = desc;
+  $("gstats").innerHTML = `<div>MOVES<b>${moves.length}</b></div><div>WORK SETS<b>${sets}</b></div><div class="eq">EQUIPMENT<b>${esc(eq)}</b></div>`;
+  let n = 0;
+  $("glist").innerHTML = list.map(e=>{
+    if (e[0]==="sec") return `<div class="sec">${esc(e[1])}</div>`;
+    n++; return `<a class="ex nav" tabindex="0" href="${esc(yt(e[0]+" form"))}"><span class="n0">${String(n).padStart(2,"0")}</span>`+
+      `<span><div class="nm">${esc(e[0])}</div><div class="cue">${esc(e[4])}</div></span><span class="eq">${esc(e[1])}</span>`+
+      `<span class="sr">${esc(e[2])}</span><span class="rs">${e[3]==="—"?"":"rest "+esc(e[3])}</span></a>`;
+  }).join("");
+  $("glist").style.transform = "none";
+  returnTo = document.activeElement; $("sheet").classList.add("open");
+  const rowsEl = [...$("glist").querySelectorAll(".ex")];
+  rowsEl.forEach(x=>x.addEventListener("focus",()=>{ const wrap = $("glistw").clientHeight; const y = Math.max(0, x.offsetTop - wrap*0.35); $("glist").style.transform = `translateY(${-y}px)`; }));
+  if (rowsEl[0]) rowsEl[0].focus({preventScroll:true});
+}
+
+/* ---------- link manager ---------- */
+const COLORS = ["#D97736","#E0443C","#E5B93C","#8FA66B","#5FB3A6","#4C8DF0","#5B7DB8","#C8C2B8","#A0703F","#9A948B"];
+const PICK_ICONS = ["globe","play","film","tv","ball","mountain","car","radar","mic","plan","book","printer","cube","dumbbell","meal"];
+let M = { row:0, edit:-1, color:COLORS[0], icon:"globe" };
+function msg(t){ $("mmsg").textContent = t; }
+function openMgr(row, tile){
+  M.row = row==null ? curRow : row; M.edit = tile==null ? -1 : tile;
+  const t = M.edit>=0 ? CFG[M.row].tiles[M.edit] : null;
+  $("fTitle").value = t ? (t.url ? t.title : "") : ""; $("fSub").value = t && t.url ? (t.subtitle||"") : ""; $("fUrl").value = t ? (t.url||"") : "";
+  M.color = t && t.url ? (t.accentColor||COLORS[0]) : COLORS[0]; M.icon = t && t.url ? (t.iconType||"globe") : "globe";
+  $("mtitle").textContent = M.edit>=0 ? "Edit tile" : "Add a tile";
+  drawMgr(); msg("");
+  returnTo = document.activeElement; $("mgr").classList.add("open");
+  $("fTitle").focus({preventScroll:true});
+}
+function drawMgr(){
+  $("mcat").innerHTML = CFG.map((r,i)=>`<button class="ch nav${i===M.row?" sel":""}" data-cat="${i}">${esc(r.title)}</button>`).join("");
+  $("mcol").innerHTML = COLORS.map(c=>`<button class="sw nav${c===M.color?" sel":""}" data-col="${c}" style="background:${c}" aria-label="colour ${c}"></button>`).join("");
+  $("mico").innerHTML = PICK_ICONS.map(k=>`<button class="ch icb nav${k===M.icon?" sel":""}" data-ico="${k}" aria-label="${k} icon">${svg(k)}</button>`).join("");
+  $("mlistin").innerHTML = CFG[M.row].tiles.map((t,i)=>`<div class="lirow"><button class="li nav" data-edit="${i}"><span class="d" style="background:${esc(t.accentColor||"#888")}"></span><span>${esc(t.title)}</span><small>${esc(t.url||"empty")}</small></button><button class="btn del nav" data-del="${i}" aria-label="Remove ${esc(t.title)}">✕</button></div>`).join("");
+  $("mcat").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{ M.row = +b.dataset.cat; M.edit = -1; $("mtitle").textContent = "Add a tile"; drawMgr(); focusSel("#mcat [data-cat]", M.row); });
+  $("mcol").querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{ M.color = b.dataset.col; drawMgr(); document.querySelector(`[data-col="${M.color}"]`).focus(); });
+  $("mico").querySelectorAll("[data-ico]").forEach(b=>b.onclick=()=>{ M.icon = b.dataset.ico; drawMgr(); document.querySelector(`[data-ico="${M.icon}"]`).focus(); });
+  $("mlistin").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{ openMgrKeep(+b.dataset.edit); });
+  $("mlistin").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const i = +b.dataset.del, t = CFG[M.row].tiles[i];
+    CFG[M.row].tiles.splice(i,1); persist(); render(); drawMgr(); msg(`Removed “${t.title}”.`);
+    const nx = $("mlistin").querySelector(`[data-edit="${Math.min(i, CFG[M.row].tiles.length-1)}"]`); (nx||$("mNew")).focus();
+  });
+  $("mlistin").querySelectorAll(".nav").forEach(x=>x.addEventListener("focus",()=>{ const h = $("mlist").clientHeight; const y = Math.max(0, x.parentElement.offsetTop - h*0.4); $("mlistin").style.transform = `translateY(${-y}px)`; }));
+}
+function focusSel(sel, i){ const b = document.querySelectorAll(sel)[i]; if (b) b.focus(); }
+function openMgrKeep(i){
+  M.edit = i; const t = CFG[M.row].tiles[i];
+  $("fTitle").value = t.url ? t.title : ""; $("fSub").value = t.url ? (t.subtitle||"") : ""; $("fUrl").value = t.url||"";
+  M.color = t.accentColor || COLORS[0]; M.icon = t.iconType || "globe"; $("mtitle").textContent = "Edit tile"; drawMgr(); $("fTitle").focus();
+}
+$("mNew").onclick = ()=>{ M.edit = -1; $("fTitle").value = $("fSub").value = $("fUrl").value = ""; $("mtitle").textContent = "Add a tile"; msg(""); $("fTitle").focus(); };
+$("mSave").onclick = ()=>{
+  let url = $("fUrl").value.trim(); const title = $("fTitle").value.trim();
+  if (!title) { msg("Give the tile a title."); $("fTitle").focus(); return; }
+  if (url && !/^(https?:|gym:)/i.test(url)) url = "https://" + url;
+  const tile = { title, subtitle:$("fSub").value.trim(), url, accentColor:M.color, iconType:M.icon };
+  const old = M.edit>=0 ? CFG[M.row].tiles[M.edit] : null; if (old && old.size) tile.size = old.size;
+  if (M.edit>=0) CFG[M.row].tiles[M.edit] = tile; else { CFG[M.row].tiles.push(tile); M.edit = CFG[M.row].tiles.length-1; }
+  const ok = persist(); render(); drawMgr(); $("mtitle").textContent = "Edit tile";
+  msg(ok ? `Saved “${title}” in ${CFG[M.row].title}.` : `Saved for now — this browser won't keep it after a reload. Use Export config.`);
+};
+const exportText = () => "const LAUNCHER_CONFIG = " + JSON.stringify(CFG, null, 2) + ";";
+$("mExp").onclick = ()=>{ $("mio").value = exportText(); msg("Paste this over LAUNCHER_CONFIG in bqhome.html to make it permanent."); };
+$("mCopy").onclick = ()=>{ const t = $("mio").value || exportText(); $("mio").value = t;
+  try { navigator.clipboard.writeText(t).then(()=>msg("Copied."),()=>{ $("mio").select(); msg("Select-all and copy from the box."); }); } catch(e) { $("mio").select(); msg("Select-all and copy from the box."); } };
+$("mDl").onclick = ()=>{ try { const b = new Blob([exportText()],{type:"text/javascript"}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "bqhome-config.js"; document.body.appendChild(a); a.click(); a.remove(); msg("Downloaded bqhome-config.js (if this browser allows downloads)."); } catch(e) { msg("Downloads are blocked here — use Copy instead."); } };
+$("mImp").onclick = ()=>{
+  const raw = $("mio").value.trim().replace(/^const\s+LAUNCHER_CONFIG\s*=\s*/,"").replace(/;\s*$/,"");
+  try { const p = JSON.parse(raw); if (!Array.isArray(p) || !p.every(r=>r && Array.isArray(r.tiles))) throw 0; CFG = p; M.row = 0; M.edit = -1; persist(); render(); drawMgr(); msg("Imported."); }
+  catch(e) { msg("That isn't a valid config — paste the exported text exactly."); }
+};
+let resetArm = false;
+$("mReset").onclick = ()=>{ if (!resetArm) { resetArm = true; msg("Press Reset again to go back to the built-in tiles."); setTimeout(()=>resetArm=false, 4000); return; }
+  resetArm = false; CFG = clone(LAUNCHER_CONFIG); try{localStorage.removeItem(KEY);}catch(e){} M.row = 0; M.edit = -1; render(); drawMgr(); msg("Back to the built-in tiles."); };
+$("manage").onclick = ()=>openMgr(curRow, null);
+
+/* ---------- overlays ---------- */
+function openOv(){ return document.querySelector(".ov.open"); }
+function closeOv(){ const o = openOv(); if (!o) return; o.classList.remove("open"); const alive = el => el && document.body.contains(el); const t = alive(returnTo) ? returnTo : alive(last) ? last : (document.querySelector(`.card[data-row="${M.row}"][data-tile="${Math.max(0,M.edit)}"]`) || firstCard(curRow)); if (t) t.focus({preventScroll:true}); }
+document.querySelectorAll("[data-close]").forEach(x=>x.addEventListener("click", closeOv));
+
+/* ---------- spatial navigation (D-pad) ---------- */
+function visible(el){ const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+function cardsIn(r){ return [...document.querySelectorAll(`.card[data-row="${r}"]`)]; }
+function nearestByX(list, from){
+  // compare layout positions (independent of animations): card offset minus its track's scroll offset
+  const x = el => el.classList.contains("card") ? el.offsetLeft - (+(el.parentElement.dataset.off||0)) + el.offsetWidth/2 : el.getBoundingClientRect().left + el.offsetWidth/2;
+  const fx = x(from); let best = list[0], d = Infinity; list.forEach(el=>{ const dd = Math.abs(x(el)-fx); if (dd < d) { d = dd; best = el; } }); return best;
+}
+function mainMove(dir, cur){
+  const pills = [...document.querySelectorAll(".pill")];
+  if (cur.classList.contains("card")) {
+    const r = +cur.dataset.row, i = +cur.dataset.tile, row = cardsIn(r);
+    if (dir==="L" && i>0) row[i-1].focus({preventScroll:true});
+    else if (dir==="R" && i<row.length-1) row[i+1].focus({preventScroll:true});
+    else if (dir==="U") { if (r>0 && cardsIn(r-1).length) nearestByX(cardsIn(r-1), cur).focus({preventScroll:true}); else pills[r].focus({preventScroll:true}); }
+    else if (dir==="D" && r<CFG.length-1 && cardsIn(r+1).length) nearestByX(cardsIn(r+1), cur).focus({preventScroll:true});
+    return true;
+  }
+  if (cur.classList.contains("pill")) {
+    const i = pills.indexOf(cur);
+    if (dir==="L" && i>0) pills[i-1].focus({preventScroll:true});
+    else if (dir==="R" && i<pills.length-1) pills[i+1].focus({preventScroll:true});
+    else if (dir==="U") $("manage").focus({preventScroll:true});
+    else if (dir==="D") { const c = (last && +last.dataset.row===i) ? last : firstCard(i); if (c) c.focus({preventScroll:true}); }
+    return true;
+  }
+  if (cur.id==="manage") { if (dir==="D") (pills[curRow]||pills[0]).focus({preventScroll:true}); return true; }
+  return false;
+}
+function move(dir){
+  if (!openOv() && document.activeElement && mainMove(dir, document.activeElement)) return;
+  const scope = openOv() || document;
+  let items = [...scope.querySelectorAll(".nav")].filter(visible);
+  if (!openOv()) items = items.filter(el=>!el.closest(".ov"));
+  const cur = document.activeElement && items.includes(document.activeElement) ? document.activeElement : null;
+  if (!cur) { (items.find(x=>x.classList.contains("card")) || items[0]).focus({preventScroll:true}); return; }
+  // within the main screen, Up/Down moves between bands: corner → pills → current row → next row
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width/2, ay = a.top + a.height/2;
+  let best = null, bs = Infinity;
+  for (const el of items) {
+    if (el === cur) continue;
+    const b = el.getBoundingClientRect(), bx = b.left + b.width/2, by = b.top + b.height/2;
+    const dx = bx - ax, dy = by - ay;
+    let main, cross;
+    if (dir==="L") { if (b.right > a.left + 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) continue; main = -dx; cross = Math.abs(dy); }
+    else if (dir==="R") { if (b.left < a.right - 4 || Math.abs(dy) > Math.max(a.height,b.height)*0.6) continue; main = dx; cross = Math.abs(dy); }
+    else if (dir==="U") { if (b.bottom > a.top + 4) continue; main = a.top - b.bottom; cross = (b.right > a.left && b.left < a.right) ? 0 : Math.min(Math.abs(b.left-a.right), Math.abs(a.left-b.right)); }
+    else { if (b.top < a.bottom - 4) continue; main = b.top - a.bottom; cross = (b.right > a.left && b.left < a.right) ? 0 : Math.min(Math.abs(b.left-a.right), Math.abs(a.left-b.right)); }
+    const s = main + cross * (dir==="L"||dir==="R" ? 3 : 1.5) + (dir==="U"||dir==="D" ? Math.abs(dx)*0.05 : 0);
+    if (s < bs) { bs = s; best = el; }
+  }
+  if (best) best.focus({preventScroll:true});
+}
+document.addEventListener("keydown", e=>{
+  const k = e.keyCode, typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"");
+  const dir = k===37?"L":k===39?"R":k===38?"U":k===40?"D":null;
+  const back = k===461 || k===10009 || e.key==="Escape" || (k===8 && !typing) || e.key==="BrowserBack";
+  if (back) { if (openOv()) { e.preventDefault(); closeOv(); } else if (last) { e.preventDefault(); last.focus({preventScroll:true}); } return; }
+  if (dir) {
+    if (typing && (dir==="L"||dir==="R")) { const el = document.activeElement; const atEdge = dir==="L" ? el.selectionStart===0 : el.selectionEnd===el.value.length; if (!atEdge) return; }
+    if (typing && document.activeElement.tagName==="TEXTAREA" && (dir==="U"||dir==="D")) { const el = document.activeElement; const ed = dir==="U" ? el.selectionStart===0 : el.selectionEnd===el.value.length; if (!ed) return; }
+    e.preventDefault(); move(dir); return;
+  }
+  if (k===13 && !typing) { const el = document.activeElement; if (el && el.classList.contains("nav")) { e.preventDefault(); el.click(); } }
+  else if (k===13 && typing && document.activeElement.tagName==="INPUT") { e.preventDefault(); move("D"); }
+});
+
+/* ---------- clock ---------- */
+function tick(){ const d = new Date(), h = d.getHours(); $("clock").textContent = `${((h+11)%12)+1}:${String(d.getMinutes()).padStart(2,"0")}`; }
+tick(); setInterval(tick, 15000);
+
+render();
+const fc = firstCard(0); if (fc) fc.focus({preventScroll:true});
+}
+</script>
+</body>
+</html>
